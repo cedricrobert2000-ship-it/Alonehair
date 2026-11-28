@@ -1161,7 +1161,7 @@ html.is-locked body {
   min-width: 0;
   font-family: var(--font-display);
   font-size: var(--text-h4);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-display);
   line-height: var(--leading-snug);
   letter-spacing: var(--tracking-tight);
   overflow-wrap: anywhere;

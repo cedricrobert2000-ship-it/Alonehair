@@ -217,7 +217,7 @@
 
 .tiktok-card__title {
   font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-display);
   text-decoration: none;
 }
 
@@ -634,7 +634,7 @@
 .rte h4 {
   margin: var(--space-8) 0 var(--space-3);
   font-family: var(--font-display);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-display);
   letter-spacing: var(--tracking-tight);
   color: var(--color-ink);
 }
@@ -674,7 +674,7 @@
 
 .pdp-sticky__title {
   overflow: hidden;
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-display);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -952,7 +952,7 @@
   font-family: var(--font-display);
   max-width: none;
   font-size: var(--qualities-title-size);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-display);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-title);
   text-transform: uppercase;
@@ -1037,7 +1037,7 @@
 }
 
 .quality__title {
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-display);
   line-height: var(--leading-snug);
 }
 
@@ -1179,7 +1179,7 @@
 .story-split__label {
   font-family: var(--font-display);
   font-size: var(--story-label-size);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-display);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-title);
   text-transform: uppercase;
@@ -1293,6 +1293,7 @@
   gap: var(--space-6);
   padding-right: var(--space-6);
   font-family: var(--font-display);
+  font-weight: var(--weight-display);
   font-size: var(--ticker-size);
   letter-spacing: var(--tracking-tight);
   text-transform: uppercase;
@@ -1553,7 +1554,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-size: var(--mosaic-title-size);
-  font-weight: var(--weight-bold);
+  font-weight: var(--weight-display);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-title);
   text-transform: uppercase;
