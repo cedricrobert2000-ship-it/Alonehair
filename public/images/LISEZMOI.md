@@ -32,23 +32,34 @@ La vidéo du hero est dans `public/videos/accueil/` et passe avant l'image :
 
 | Fichier | Rôle |
 |---|---|
-| `hero.mp4` | ordinateur (1440 px de large, sans son, ≈ 5 Mo) |
-| `hero-mobile.mp4` | mobile, recadrée en portrait 540×960 (≈ 3 Mo) |
-| `hero-poster.webp` | image affichée pendant le chargement (1re image de la vidéo) |
+| `hero.mp4` | ordinateur : vidéo portrait au centre, fond flouté sur les côtés, 1600×900 (≈ 3 Mo) |
+| `hero-mobile.mp4` | mobile : portrait 720×1280 (≈ 4 Mo) |
+| `hero-poster.webp` / `hero-poster-mobile.webp` | images affichées pendant le chargement |
 
-Pour changer de vidéo : remplacer ces trois fichiers en gardant les mêmes noms, puis pousser sur GitHub.
+Pour changer de vidéo : remplacer ces fichiers en gardant les mêmes noms, puis pousser sur GitHub.
 Pour revenir à la photo : mettre `heroHome: null` dans `SITE_VIDEOS` (`app/lib/site-images.ts`).
 
-Commandes d'encodage utilisées (ffmpeg) :
+**Vidéos d'iPhone : toujours convertir le HDR en SDR**, sinon l'iPhone affiche la vidéo
+en HDR (trop lumineuse, couleurs différentes du reste du site). Commandes utilisées (ffmpeg) :
 
 ```bash
-ffmpeg -i source.mp4 -an -vf "scale=1440:-2,format=yuv420p" -c:v libx264 -preset slow -crf 30 -movflags +faststart hero.mp4
+TM="zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p"
 ```
 
 ```bash
-ffmpeg -i source.mp4 -an -vf "crop=ih*9/16:ih,scale=540:960,format=yuv420p" -c:v libx264 -preset slow -crf 30 -movflags +faststart hero-mobile.mp4
+ffmpeg -i source.MOV -an -vf "$TM,scale=720:1280" -c:v libx264 -preset slow -crf 26 -color_primaries bt709 -color_trc bt709 -colorspace bt709 -movflags +faststart hero-mobile.mp4
 ```
 
 ```bash
-ffmpeg -i hero.mp4 -frames:v 1 -c:v libwebp -quality 78 hero-poster.webp
+ffmpeg -i source.MOV -an -filter_complex "[0:v]$TM,split[a][b];[a]scale=1600:-2,crop=1600:900,boxblur=30:2,eq=brightness=-0.04[bg];[b]scale=-2:900[fg];[bg][fg]overlay=(W-w)/2:0,format=yuv420p" -c:v libx264 -preset slow -crf 27 -color_primaries bt709 -color_trc bt709 -colorspace bt709 -movflags +faststart hero.mp4
 ```
+
+```bash
+ffmpeg -i hero.mp4 -frames:v 1 -c:v libwebp -quality 80 hero-poster.webp
+```
+
+```bash
+ffmpeg -i hero-mobile.mp4 -frames:v 1 -c:v libwebp -quality 80 hero-poster-mobile.webp
+```
+
+Pour une vidéo filmée à l'horizontale, la version ordinateur peut être un simple `scale=1600:-2` (sans fond flouté).

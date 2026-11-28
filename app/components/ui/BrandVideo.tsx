@@ -37,7 +37,11 @@ export function BrandVideo({
     el.playsInline = true;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // charge la bonne qualité selon la largeur d'écran
-    const wanted = window.matchMedia('(max-width: 767px)').matches ? mobile.url : desktop.url;
+    const isMobile = window.matchMedia('(max-width: 767px)').matches;
+    const wanted = isMobile ? mobile.url : desktop.url;
+    // image d'attente au bon format (portrait sur mobile)
+    const poster = isMobile ? (videoMobile?.poster ?? video.poster) : video.poster;
+    if (poster && el.getAttribute('poster') !== poster) el.poster = poster;
     if (el.currentSrc !== wanted) {
       el.src = wanted;
       el.load();
@@ -46,7 +50,7 @@ export function BrandVideo({
     el.play()
       .then(() => setPlaying(true))
       .catch(() => setPlaying(false));
-  }, [desktop.url, mobile.url]);
+  }, [desktop.url, mobile.url, video.poster, videoMobile?.poster]);
 
   const toggle = () => {
     const el = ref.current;

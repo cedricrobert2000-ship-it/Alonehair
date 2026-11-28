@@ -63,16 +63,18 @@ export const SITE_IMAGES: {
  * Vidéos d'ambiance hébergées dans le dépôt (dossier public/videos).
  * Prioritaires sur l'image du même bloc. `null` = revenir à l'image,
  * puis à la vidéo du métaobjet home_hero.
- * Encodage conseillé : MP4 H.264 sans son, ~1440 px de large (≈ 5 Mo) et une
- * version portrait 540×960 pour mobile (≈ 3 Mo), « faststart ».
+ * Encodage conseillé : MP4 H.264 sans son, SDR BT.709 (jamais HDR), ≈ 3 Mo
+ * par version, « faststart ». Commandes : public/images/LISEZMOI.md.
  */
 const VDIR = '/videos/accueil';
 
 export const SITE_VIDEOS: {heroHome: {video: HeroVideo; videoMobile: HeroVideo} | null} = {
   heroHome: {
-    // « Anne » : tournage Alone Hair (Drive), 39 s en boucle
-    video: {poster: `${VDIR}/hero-poster.webp`, sources: [{url: `${VDIR}/hero.mp4`, height: 810}]},
-    videoMobile: {poster: `${VDIR}/hero-poster.webp`, sources: [{url: `${VDIR}/hero-mobile.mp4`, height: 720}]},
+    // Vidéo iPhone du 28/11/2026 (12,8 s en boucle), convertie du HDR en SDR
+    // (BT.709) pour éviter l'effet HDR sur iPhone. Mobile : portrait entier ;
+    // ordinateur : la vidéo portrait au centre, fond flouté sur les côtés (1600×900).
+    video: {poster: `${VDIR}/hero-poster.webp`, sources: [{url: `${VDIR}/hero.mp4`, height: 900}]},
+    videoMobile: {poster: `${VDIR}/hero-poster-mobile.webp`, sources: [{url: `${VDIR}/hero-mobile.mp4`, height: 720}]},
   },
 };
 
