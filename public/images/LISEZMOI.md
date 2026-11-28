@@ -32,11 +32,11 @@ La vidéo du hero est dans `public/videos/accueil/` et passe avant l'image :
 
 | Fichier | Rôle |
 |---|---|
-| `hero.mp4` | ordinateur : vidéo portrait au centre, fond flouté sur les côtés, 1600×900 (≈ 3 Mo) |
-| `hero-mobile.mp4` | mobile : même vidéo 16:9 en 960×540 (≈ 1,2 Mo) |
+| `hero.mp4` | ordinateur : 1080×1920 (≈ 5 Mo) ; la vidéo remplit l'écran, cadrage réglé par `--hero-focus` |
+| `hero-mobile.mp4` | mobile : 720×1280 (≈ 4 Mo) |
 | `hero-poster.webp` / `hero-poster-mobile.webp` | images affichées pendant le chargement |
 
-Le hero est un cadre 16:9 qui suit la largeur de l'écran : les vidéos doivent être en 16:9.
+Le hero prend toute la hauteur de l'écran ; la vidéo le remplit (recadrée si besoin).
 
 Pour changer de vidéo : remplacer ces fichiers en gardant les mêmes noms, puis pousser sur GitHub.
 Pour revenir à la photo : mettre `heroHome: null` dans `SITE_VIDEOS` (`app/lib/site-images.ts`).
@@ -49,11 +49,11 @@ TM="zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=habl
 ```
 
 ```bash
-ffmpeg -i hero.mp4 -an -vf "scale=960:540" -c:v libx264 -preset slow -crf 27 -color_primaries bt709 -color_trc bt709 -colorspace bt709 -movflags +faststart hero-mobile.mp4
+ffmpeg -i source.MOV -an -vf "$TM,scale=720:1280" -c:v libx264 -preset slow -crf 26 -color_primaries bt709 -color_trc bt709 -colorspace bt709 -movflags +faststart hero-mobile.mp4
 ```
 
 ```bash
-ffmpeg -i source.MOV -an -filter_complex "[0:v]$TM,split[a][b];[a]scale=1600:-2,crop=1600:900,boxblur=30:2,eq=brightness=-0.04[bg];[b]scale=-2:900[fg];[bg][fg]overlay=(W-w)/2:0,format=yuv420p" -c:v libx264 -preset slow -crf 27 -color_primaries bt709 -color_trc bt709 -colorspace bt709 -movflags +faststart hero.mp4
+ffmpeg -i source.MOV -an -vf "$TM" -c:v libx264 -preset slow -crf 29 -color_primaries bt709 -color_trc bt709 -colorspace bt709 -movflags +faststart hero.mp4
 ```
 
 ```bash
@@ -64,4 +64,3 @@ ffmpeg -i hero.mp4 -frames:v 1 -c:v libwebp -quality 80 hero-poster.webp
 ffmpeg -i hero-mobile.mp4 -frames:v 1 -c:v libwebp -quality 80 hero-poster-mobile.webp
 ```
 
-Pour une vidéo filmée à l'horizontale, la version ordinateur peut être un simple `scale=1600:-2` (sans fond flouté).

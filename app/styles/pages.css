@@ -10,9 +10,8 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  /* Cadre 16:9 qui suit la largeur de l'écran : la vidéo (16:9) s'affiche
-     en entier, sans recadrage, centrée */
-  aspect-ratio: var(--hero-ratio);
+  /* hauteur de l'écran (comme le site actuel), la vidéo remplit le cadre */
+  min-height: 100svh;
   margin-top: calc(-1 * var(--header-h));
   overflow: hidden;
   background: var(--color-ink);
@@ -28,26 +27,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
-}
-
-/* Mobile : le cadre 16:9 est bas ; le texte passe sous la vidéo, sur fond noir */
-@media (max-width: 767px) {
-  .hero {
-    display: block;
-    aspect-ratio: auto;
-    /* la vidéo commence sous l'en-tête (posé sur le fond noir du hero) */
-    padding-top: var(--header-h);
-  }
-
-  .hero__media {
-    position: relative;
-    aspect-ratio: var(--hero-ratio);
-  }
-
-  .hero__content {
-    padding-top: var(--space-6);
-  }
+  object-position: var(--hero-focus);
 }
 
 /* filtre léger pour la lisibilité du texte blanc (Organic Care : noir 20 %) */
@@ -65,13 +45,13 @@
   display: grid;
   gap: var(--space-6);
   width: 100%;
-  padding-bottom: var(--gutter-wide);
+  padding-bottom: var(--hero-pad-bottom);
 }
 
 .hero__text {
   display: grid;
   justify-items: start;
-  gap: var(--space-4);
+  gap: var(--space-3);
   max-width: var(--hero-text-w);
 }
 
@@ -94,15 +74,19 @@
   text-decoration-thickness: var(--focus-w);
 }
 
-.hero__brand {
+.hero__title {
   margin: 0;
-  overflow: hidden; /* sert aussi de masque à l'animation d'entrée */
-  /* Verdana n'a que 2 graisses : Noto Sans Light (300), plus fine */
+  /* Verdana n'a que 2 graisses : Noto Sans ExtraLight, fine et espacée */
   font-family: var(--font-brand);
-  font-weight: var(--weight-light);
-  line-height: var(--hero-brand-leading);
-  letter-spacing: var(--hero-brand-tracking);
+  font-size: var(--hero-title-size);
+  font-weight: var(--weight-extralight);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--hero-title-tracking);
   color: var(--color-on-ink);
+}
+
+.hero__btn {
+  margin-top: var(--space-4);
 }
 
 .hero__toggle {
@@ -116,11 +100,7 @@
   font-size: var(--text-2xs);
 }
 
-/* Entrée : le logo se dévoile par le bas, le texte suit */
-.js .hero__brand .fit-text__inner {
-  animation: hero-brand var(--dur-slow) var(--ease-out) var(--delay-hero-box) both;
-}
-
+/* Entrée : le bloc texte monte doucement */
 .js .hero__text {
   animation: banner-box var(--dur-base) var(--ease-out) calc(var(--delay-hero-box) * 2) both;
 }

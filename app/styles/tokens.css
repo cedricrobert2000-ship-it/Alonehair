@@ -36,10 +36,11 @@
   --font-body: Verdana, 'Noto Sans', sans-serif; /* texte, UI */
   /* mot en italique des blocs éditoriaux (Organic Care utilise PP Editorial New, payante) */
   --font-accent: 'Instrument Serif', Georgia, serif;
-  /* « ALONE HAIR » géant du hero : Noto Sans Light, plus fin que Verdana */
+  /* « ALONE HAIR » du hero : Noto Sans ExtraLight, plus fin que Verdana */
   --font-brand: 'Noto Sans', Verdana, sans-serif;
 
-  --weight-light: 300; /* Noto Sans seulement (Verdana n'a que 400 / 700) */
+  --weight-extralight: 200; /* Noto Sans seulement (Verdana n'a que 400 / 700) */
+  --weight-light: 300;
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
@@ -222,7 +223,10 @@
   --gallery-dot: 6px;
 
   /* Hero (Organic Care) et page hero */
-  --hero-ratio: 16 / 9; /* cadre de la vidéo du hero */
+  --hero-focus: 50% 40%; /* cadrage de la vidéo portrait dans le hero */
+  --hero-title-size: clamp(2.25rem, 1.6rem + 2.6vw, 4rem); /* 36 → 64 */
+  --hero-title-tracking: 0.06em;
+  --hero-pad-bottom: clamp(3rem, 2rem + 5vw, 7rem); /* 48 → 112 */
   --hero-text-w: 42rem;
   --hero-brand-leading: 0.9;
   --hero-brand-tracking: -0.035em;

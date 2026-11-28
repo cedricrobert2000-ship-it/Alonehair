@@ -13,7 +13,6 @@ import {
 import {seoMeta} from '~/lib/seo';
 import {HERO_FIELDS_FRAGMENT, parseHero} from '~/lib/hero';
 import {BrandVideo} from '~/components/ui/BrandVideo';
-import {FitText} from '~/components/ui/FitText';
 import {SITE_IMAGES, SITE_VIDEOS} from '~/lib/site-images';
 import {SiteImg} from '~/components/ui/SiteImg';
 import {Qualities} from '~/components/home/Qualities';
@@ -156,18 +155,19 @@ function Hero({data}: {data: Data}) {
           <Image data={poster} alt="" sizes="100vw" loading="eager" fetchPriority="high" className="hero__video" />
         ) : null}
       </div>
+      {/* Comme le site actuel : bloc en bas à gauche, nom fin et espacé, phrase, bouton blanc */}
       <div className="hero__content container">
         <div className="hero__text">
-          {hero.subtitle && <p className="hero__lead">{hero.subtitle}</p>}
-          {hero.ctaLabel && hero.ctaLink && (
-            <Link className="hero__cta" to={toPath(hero.ctaLink, data.domains)} prefetch="intent">
-              {hero.ctaLabel}
-            </Link>
-          )}
+          <h1 className="hero__title">{(hero.title ?? data.shop.name).toUpperCase()}</h1>
+          <p className="hero__lead">{hero.subtitle ?? 'Designed to be rare'}</p>
+          <Button
+            to={hero.ctaLabel && hero.ctaLink ? toPath(hero.ctaLink, data.domains) : '/collections/perruques'}
+            variant="light"
+            className="hero__btn"
+          >
+            {hero.ctaLabel && hero.ctaLink ? hero.ctaLabel : 'Découvrir nos perruques'}
+          </Button>
         </div>
-        <FitText as="h1" className="hero__brand">
-          {(hero.title ?? data.shop.name).toUpperCase()}
-        </FitText>
       </div>
     </section>
   );

@@ -71,10 +71,10 @@ const VDIR = '/videos/accueil';
 export const SITE_VIDEOS: {heroHome: {video: HeroVideo; videoMobile: HeroVideo} | null} = {
   heroHome: {
     // Vidéo iPhone du 28/11/2026 (12,8 s en boucle), convertie du HDR en SDR
-    // (BT.709) pour éviter l'effet HDR sur iPhone. Format 16:9 partout : la vidéo
-    // portrait au centre, fond flouté sur les côtés. Ordinateur 1600×900, mobile 960×540.
-    video: {poster: `${VDIR}/hero-poster.webp`, sources: [{url: `${VDIR}/hero.mp4`, height: 900}]},
-    videoMobile: {poster: `${VDIR}/hero-poster-mobile.webp`, sources: [{url: `${VDIR}/hero-mobile.mp4`, height: 540}]},
+    // (BT.709) pour éviter l'effet HDR sur iPhone. Vidéo portrait qui remplit
+    // l'écran (comme le site actuel) : ordinateur 1080×1920, mobile 720×1280.
+    video: {poster: `${VDIR}/hero-poster.webp`, sources: [{url: `${VDIR}/hero.mp4`, height: 1080}]},
+    videoMobile: {poster: `${VDIR}/hero-poster-mobile.webp`, sources: [{url: `${VDIR}/hero-mobile.mp4`, height: 720}]},
   },
 };
 
