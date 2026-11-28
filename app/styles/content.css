@@ -14,7 +14,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-size: var(--page-title-size);
-  font-weight: var(--weight-regular);
+  font-weight: var(--weight-display);
   line-height: var(--leading-display);
   letter-spacing: var(--tracking-display);
   text-transform: uppercase;
@@ -126,7 +126,7 @@
   margin: 0;
   font-family: var(--font-display);
   font-size: var(--about-h2-size);
-  font-weight: var(--weight-regular);
+  font-weight: var(--weight-display);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-title);
   text-transform: uppercase;

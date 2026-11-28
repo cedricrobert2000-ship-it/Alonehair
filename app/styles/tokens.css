@@ -29,22 +29,23 @@
   --color-focus: #0c0c0c;
 
   /* ---------- Typographies ---------- */
-  /* Verdana (police système : iPhone, Mac, Windows), sinon Noto Sans
-     (Google Fonts, téléchargée seulement si Verdana manque, ex. Android).
-     Verdana ne peut pas être hébergée par nous (licence Microsoft). */
-  --font-display: Verdana, 'Noto Sans', sans-serif; /* titres */
-  --font-body: Verdana, 'Noto Sans', sans-serif; /* texte, UI */
+  /* Noto Sans (Google Fonts) partout, en graisses fines comme le titre du
+     hero (décision du 28/11/2026) ; Verdana en secours si la police ne charge pas. */
+  --font-display: 'Noto Sans', Verdana, sans-serif; /* titres */
+  --font-body: 'Noto Sans', Verdana, sans-serif; /* texte, UI */
   /* mot en italique des blocs éditoriaux (Organic Care utilise PP Editorial New, payante) */
   --font-accent: 'Instrument Serif', Georgia, serif;
   /* « ALONE HAIR » du hero : Noto Sans ExtraLight, plus fin que Verdana */
   --font-brand: 'Noto Sans', Verdana, sans-serif;
 
-  --weight-extralight: 200; /* Noto Sans seulement (Verdana n'a que 400 / 700) */
+  /* Graisses fines partout : titres 200, texte 300, libellés 400 */
+  --weight-extralight: 200;
   --weight-light: 300;
-  --weight-regular: 400;
-  --weight-medium: 500;
-  --weight-semibold: 600;
-  --weight-bold: 700;
+  --weight-display: 200; /* titres (comme « ALONE HAIR » du hero) */
+  --weight-regular: 300; /* texte courant */
+  --weight-medium: 400; /* boutons, sur-titres, libellés */
+  --weight-semibold: 500;
+  --weight-bold: 500;
 
   /* Échelle fluide : mobile (390 px) → desktop (1440 px) */
   --text-display: clamp(3rem, 1.4rem + 6.6vw, 6.875rem); /* 48 → 110 */

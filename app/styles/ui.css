@@ -50,6 +50,14 @@ blockquote {
   margin: 0;
 }
 
+/* Titres fins partout (Noto Sans ExtraLight), comme le titre du hero */
+h1,
+h2,
+h3,
+h4 {
+  font-weight: var(--weight-display);
+}
+
 button,
 input,
 select,
@@ -132,7 +140,7 @@ html.is-locked body {
 .h4 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-display);
   color: var(--color-ink);
 }
 

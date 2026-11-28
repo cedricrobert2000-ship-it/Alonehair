@@ -48,10 +48,11 @@ Direction : **luxe éditorial, minimal, lumineux**. Beaucoup de blanc, grandes p
 S'inspirer de leur structure, de leurs espacements et de leurs interactions, **sans copier** textes, images ni logos. Le système de design validé est visible sur la route `/styleguide` : toute nouvelle page doit l'utiliser.
 
 - **Couleurs** : noir `#0C0C0C` (texte), blanc `#FFFFFF` (fond), gris de texte secondaire = noir à 65 % d'opacité. Les accents viennent des photos, pas de l'interface.
-- **Typographie** (décision du 25/11/2026, comme Organic Care) : **Verdana** partout (police système, non hébergeable), avec **Noto Sans** (Google Fonts) en repli là où Verdana manque (Android). Valeurs dans `app/styles/tokens.css`.
-  - Exception : « ALONE HAIR » du hero en **Noto Sans ExtraLight (200)**, plus fin que Verdana (`--font-brand`).
-  - Sur-titres (eyebrows) : MAJUSCULES, 11–12 px, 500, `letter-spacing: 0.18–0.24em`.
-  - Boutons et liens : MAJUSCULES, 12 px, 500, `letter-spacing: 0.18em`, soulignement fin animé.
+- **Typographie** (décision du 28/11/2026) : **Noto Sans** (Google Fonts) partout, en graisses fines comme le titre du hero ; Verdana en secours. Valeurs dans `app/styles/tokens.css`.
+  - Titres : ExtraLight 200 (`--weight-display`) ; texte courant : Light 300 (`--weight-regular`) ; boutons, sur-titres, libellés : 400 (`--weight-medium`).
+  - « ALONE HAIR » du hero : Noto Sans ExtraLight, espacé (`--font-brand`).
+  - Sur-titres (eyebrows) : MAJUSCULES, 11–12 px, 400, `letter-spacing: 0.18–0.24em`.
+  - Boutons et liens : MAJUSCULES, 12 px, 400, `letter-spacing: 0.18em`, soulignement fin animé.
 - **Largeur max du contenu** : 1220 px ; gouttière 16 px sur mobile, 80 px sur desktop.
 - **Photos** : ratio portrait 3:4 pour les cartes produit, avec une deuxième photo au survol (desktop).
 - **Vidéo hero** (comme le site actuel) : vidéo qui remplit tout l'écran (hauteur du viewport, `object-fit: cover`, cadrage `--hero-focus`), sous l'en-tête transparent ; en bas à gauche « ALONE HAIR » en Noto Sans ExtraLight espacé, la phrase, puis un bouton blanc. Vidéos d'iPhone : toujours converties du HDR en SDR (`public/images/LISEZMOI.md`).

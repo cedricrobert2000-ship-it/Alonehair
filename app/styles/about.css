@@ -24,7 +24,7 @@
 .about-hero__title {
   font-family: var(--font-display);
   font-size: var(--about-title-size);
-  font-weight: var(--weight-regular);
+  font-weight: var(--weight-display);
   line-height: var(--leading-display);
   letter-spacing: var(--tracking-display);
   text-transform: uppercase;
