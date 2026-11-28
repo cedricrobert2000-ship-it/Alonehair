@@ -36,7 +36,10 @@
   --font-body: Verdana, 'Noto Sans', sans-serif; /* texte, UI */
   /* mot en italique des blocs éditoriaux (Organic Care utilise PP Editorial New, payante) */
   --font-accent: 'Instrument Serif', Georgia, serif;
+  /* « ALONE HAIR » géant du hero : Noto Sans Light, plus fin que Verdana */
+  --font-brand: 'Noto Sans', Verdana, sans-serif;
 
+  --weight-light: 300; /* Noto Sans seulement (Verdana n'a que 400 / 700) */
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;

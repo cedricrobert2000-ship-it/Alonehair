@@ -49,11 +49,12 @@ S'inspirer de leur structure, de leurs espacements et de leurs interactions, **s
 
 - **Couleurs** : noir `#0C0C0C` (texte), blanc `#FFFFFF` (fond), gris de texte secondaire = noir à 65 % d'opacité. Les accents viennent des photos, pas de l'interface.
 - **Typographie** (décision du 25/11/2026, comme Organic Care) : **Verdana** partout (police système, non hébergeable), avec **Noto Sans** (Google Fonts) en repli là où Verdana manque (Android). Valeurs dans `app/styles/tokens.css`.
+  - Exception : « ALONE HAIR » géant du hero en **Noto Sans Light (300)**, plus fin que Verdana (`--font-brand`).
   - Sur-titres (eyebrows) : MAJUSCULES, 11–12 px, 500, `letter-spacing: 0.18–0.24em`.
   - Boutons et liens : MAJUSCULES, 12 px, 500, `letter-spacing: 0.18em`, soulignement fin animé.
 - **Largeur max du contenu** : 1220 px ; gouttière 16 px sur mobile, 80 px sur desktop.
 - **Photos** : ratio portrait 3:4 pour les cartes produit, avec une deuxième photo au survol (desktop).
-- **Vidéo hero** (façon Organic Care) : plein écran sous l'en-tête transparent, voile noir à 30 %, phrase + lien en bas à gauche, puis « ALONE HAIR » en texte géant (police du site) sur toute la largeur.
+- **Vidéo hero** (façon Organic Care) : cadre **16:9** qui suit la largeur de l'écran (vidéo entière, centrée, sans recadrage), sous l'en-tête transparent, voile léger, phrase + lien en bas à gauche, puis « ALONE HAIR » en texte géant sur toute la largeur. Sur mobile, le texte passe sous la vidéo, sur fond noir. Vidéos d'iPhone : toujours converties du HDR en SDR (`public/images/LISEZMOI.md`).
 - **Ton** : vouvoiement, phrases courtes, chaleureux et premium. Pas d'emoji.
 - **Animations** : discrètes (fondu ou léger glissement au scroll, 300–500 ms). Respecter `prefers-reduced-motion`.
 
