@@ -51,7 +51,7 @@ export function CollectionView({
     <div className="plp">
       <header className="plp__head container container--wide" data-reveal>
         <p className="eyebrow">{eyebrow}</p>
-        <h1 className="display plp__title">{title}</h1>
+        <h1 className="h1 plp__title">{title}</h1>
         {description && <p className="plp__desc text-soft">{description}</p>}
       </header>
 

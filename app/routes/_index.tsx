@@ -13,16 +13,12 @@ import {
 import {seoMeta} from '~/lib/seo';
 import {HERO_FIELDS_FRAGMENT, parseHero} from '~/lib/hero';
 import {BrandVideo} from '~/components/ui/BrandVideo';
-import {FitText} from '~/components/ui/FitText';
+import {Banner} from '~/components/ui/Banner';
 import {SITE_IMAGES, SITE_VIDEOS} from '~/lib/site-images';
 import {SiteImg} from '~/components/ui/SiteImg';
 import {Qualities} from '~/components/home/Qualities';
-import {Ticker} from '~/components/home/Ticker';
 import {Spotlight} from '~/components/home/Spotlight';
 import {Mosaic} from '~/components/home/Mosaic';
-import {ProductCarousel} from '~/components/ui/ProductCarousel';
-import {Manifesto} from '~/components/content/ContentBlocks';
-import {Button} from '~/components/ui/Button';
 import {toPath} from '~/lib/url';
 import {stripHtml} from '~/lib/seo';
 
@@ -83,10 +79,6 @@ export default function Homepage() {
     const title = fieldOf(n.fields, 'title')?.value;
     return title ? [{handle: n.handle, title, text: fieldOf(n.fields, 'text')?.value}] : [];
   });
-  // Bandeau : faits produits (cheveux naturels, single donor, Raw Hair) + engagements Shopify
-  const ticker = Array.from(
-    new Set(['Cheveux 100 % naturels', 'Single donor', 'Raw Hair', ...promises.map((p) => p.title)]),
-  );
   const spotlight = data.spotlight?.products.nodes[0];
   const carousel = data.bestSellers.filter((p) => p.handle !== spotlight?.handle);
   const mosaic = data.mosaic;
@@ -94,20 +86,27 @@ export default function Homepage() {
   return (
     <div className="home">
       <Hero data={data} />
-      <Ticker items={ticker} />
+      <BestSellers products={carousel.slice(0, 8)} />
       <Categories data={data} />
-      <BestSellers products={carousel} />
-      <Spotlight product={spotlight} />
-      <Manifesto
+      <TikTokWall data={data} />
+      <Banner
+        as="h2"
+        className="banner--promo"
+        veil={false}
+        animated={false}
         eyebrow="Alone Hair"
-        text="Des perruques en cheveux 100 % naturels, issus d’un seul donneur, faites main et sur commande. Tout est pensé pour durer, sublimer et s’adapter à chaque femme."
-      >
-        <div className="manifesto__ctas">
-          <Button to="/pages/a-propos" variant="light">
-            Notre histoire
-          </Button>
-        </div>
-      </Manifesto>
+        title="Faites main,"
+        subtitle="sur commande."
+        media={
+          SITE_IMAGES.qualities ? (
+            <SiteImg image={SITE_IMAGES.qualities} sizes="100vw" />
+          ) : (
+            storyImage(data) && <Image data={storyImage(data)!} alt="" sizes="100vw" loading="lazy" />
+          )
+        }
+        cta={{label: 'Notre histoire', to: '/pages/a-propos'}}
+      />
+      <Spotlight product={spotlight} />
       <Story data={data} />
       {mosaic && (
         <Mosaic
@@ -117,13 +116,7 @@ export default function Homepage() {
           products={mosaic.products.nodes as ProductCardData[]}
         />
       )}
-      <Qualities
-        qualities={promises}
-        siteImage={SITE_IMAGES.qualities}
-        image={data.bestSellers[2]?.images.nodes[0] ?? data.bestSellers[0]?.images.nodes[0] ?? storyImage(data)}
-        text={data.story ? fieldOf(data.story.fields, 'text')?.value : null}
-      />
-      <TikTokWall data={data} />
+      <Qualities qualities={promises} text={data.story ? fieldOf(data.story.fields, 'text')?.value : null} />
       <Reviews data={data} />
     </div>
   );
@@ -143,32 +136,32 @@ function Hero({data}: {data: Data}) {
   if (!hero) return null;
   const poster = data.bestSellers[0]?.images.nodes[0];
 
+  const media = repoVideo ? (
+    <BrandVideo video={repoVideo.video} videoMobile={repoVideo.videoMobile} className="hero__video" controlClassName="banner__pause" />
+  ) : repoImage ? (
+    <SiteImg image={repoImage} className="hero__video" sizes="100vw" priority />
+  ) : hero.video ? (
+    <BrandVideo video={hero.video} videoMobile={hero.videoMobile} className="hero__video" controlClassName="banner__pause" />
+  ) : poster ? (
+    <Image data={poster} alt="" sizes="100vw" loading="eager" fetchPriority="high" className="hero__video" />
+  ) : null;
+
+  // Veloraskin : grande vidéo pleine largeur, encart blanc en bas à gauche
+  // (titre noir + ligne grise + lien) ; sur mobile, l'encart passe sous la vidéo.
   return (
     <section className="hero" aria-label="À la une">
-      <div className="hero__media">
-        {repoVideo ? (
-          <BrandVideo video={repoVideo.video} videoMobile={repoVideo.videoMobile} className="hero__video" controlClassName="hero__toggle" />
-        ) : repoImage ? (
-          <SiteImg image={repoImage} className="hero__video" sizes="100vw" priority />
-        ) : hero.video ? (
-          <BrandVideo video={hero.video} videoMobile={hero.videoMobile} className="hero__video" controlClassName="hero__toggle" />
-        ) : poster ? (
-          <Image data={poster} alt="" sizes="100vw" loading="eager" fetchPriority="high" className="hero__video" />
-        ) : null}
-      </div>
-      <div className="hero__content container">
-        <div className="hero__text">
-          {hero.subtitle && <p className="hero__lead">{hero.subtitle}</p>}
-          {hero.ctaLabel && hero.ctaLink && (
-            <Link className="hero__cta" to={toPath(hero.ctaLink, data.domains)} prefetch="intent">
-              {hero.ctaLabel}
-            </Link>
-          )}
-        </div>
-        <FitText as="h1" className="hero__brand">
-          {(hero.title ?? data.shop.name).toUpperCase()}
-        </FitText>
-      </div>
+      <Banner
+        className="banner--hero"
+        veil={false}
+        media={media}
+        title={hero.title ?? data.shop.name}
+        subtitle={hero.subtitle ?? 'Designed to be rare'}
+        cta={
+          hero.ctaLabel && hero.ctaLink
+            ? {label: hero.ctaLabel, to: toPath(hero.ctaLink, data.domains)}
+            : {label: 'Découvrir nos perruques', to: '/collections/perruques'}
+        }
+      />
     </section>
   );
 }
@@ -183,7 +176,13 @@ function BestSellers({products}: {products: ProductCardData[]}) {
         title="Les préférées de nos clientes"
         action={<TextLink to="/collections/perruques">Toutes les perruques</TextLink>}
       />
-      <ProductCarousel products={products} label="Best-sellers" />
+      <ul className="product-grid" data-reveal-group>
+        {products.map((p, i) => (
+          <li key={p.id} style={{'--i': i} as React.CSSProperties}>
+            <ProductCard product={p} loading={i < 4 ? 'eager' : 'lazy'} />
+          </li>
+        ))}
+      </ul>
     </Section>
   );
 }
@@ -272,7 +271,6 @@ function Categories({data}: {data: Data}) {
                 )}
                 <span className="catcard__label">
                   <span className="catcard__title">{c!.title}</span>
-                  <span className="badge">Voir</span>
                 </span>
               </Link>
             </li>

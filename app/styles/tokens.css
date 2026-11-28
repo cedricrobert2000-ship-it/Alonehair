@@ -16,7 +16,7 @@
   --color-line: rgb(12 12 12 / 0.12); /* filets, bordures */
   --color-line-strong: rgb(12 12 12 / 0.3);
   --color-bg: #ffffff;
-  --color-surface: #f7f7f7; /* fonds de blocs, champs */
+  --color-surface: #f3f3f3; /* fonds gris clair façon Veloraskin : photos produit, blocs, champs */
   --color-pill: #ededed; /* sélecteurs de variantes au repos */
   --color-on-ink: #ffffff; /* texte sur fond noir ou photo */
   /* Noir profond des sections sombres (repris de Pragma Studio : #111 / #000) */
@@ -96,11 +96,13 @@
   --gutter-wide: clamp(1rem, 0.6rem + 1.5vw, 1.5rem); /* 16 → 24 */
   --grid-gap: clamp(0.5rem, 0.3rem + 0.8vw, 1rem); /* 8 → 16 */
   --header-h: 64px;
+  --utility-h: 36px; /* barre recherche / aide au-dessus de l'en-tête */
+  --utility-icon: 14px;
 
   /* ---------- Formes ---------- */
   --radius-0: 0;
-  --radius-card: 8px;
-  --radius-section: clamp(24px, 4vw, 56px); /* coins des panneaux sombres à l'arrivée */ /* arrondi léger des cartes (bloc qualités) */
+  --radius-card: 0; /* angles droits (Veloraskin). Mettre 6px pour un arrondi léger */
+  --radius-section: 0; /* panneaux sombres à angles droits (Veloraskin) */
   --radius-pill: 999px; /* uniquement pastilles rondes (pagination, lecture vidéo) */
 
   /* ---------- Ombres ---------- */
@@ -188,6 +190,10 @@
   /* Bannière / hero */
   --banner-min-h: clamp(520px, 80vh, 820px);
   --banner-box-w: 520px;
+  --believe-text-w: 40rem;
+  --believe-h: 34rem;
+  --believe-card-w: 16rem;
+  --banner-title-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem); /* 28 → 44 */
   --banner-mobile-ratio: 4 / 5;
   --banner-zoom-from: 1.12;
 
@@ -219,6 +225,7 @@
   --gallery-dot: 6px;
 
   /* Hero (Organic Care) et page hero */
+  --hero-h: calc(100svh - var(--header-h) - var(--utility-h)); /* hero = écran visible sous l'en-tête */
   --hero-text-w: 42rem;
   --hero-brand-leading: 0.9;
   --hero-brand-tracking: -0.035em;
@@ -247,10 +254,10 @@
   --arrow-shift: 6px;
 
   /* Page À propos (Organic Care /about) */
-  --about-title-size: clamp(3rem, 1.6rem + 6vw, 7.5rem); /* 48 → 120 */
+  --about-title-size: var(--text-h1);
   --about-h2-size: clamp(1.75rem, 1.2rem + 2.4vw, 3.25rem); /* 28 → 52 */
   --about-accent-size: clamp(2.25rem, 1.5rem + 3vw, 4.5rem); /* 36 → 72 */
-  --about-service-title: clamp(2.5rem, 1.4rem + 4.6vw, 6rem); /* 40 → 96 */
+  --about-service-title: var(--text-h1);
   --about-hero-ratio: 1440 / 660;
   --about-hero-ratio-mobile: 4 / 5;
   --about-founders-h: clamp(560px, 100vh, 900px);
@@ -263,13 +270,13 @@
   --ticker-duration: 40s;
   --carousel-card-w: clamp(240px, 24vw, 340px);
   --carousel-progress-h: 2px;
-  --spotlight-title-size: clamp(2.25rem, 1.4rem + 3.4vw, 4.5rem); /* 36 → 72 */
+  --spotlight-title-size: var(--text-h2);
   --mosaic-title-size: clamp(1.75rem, 1.2rem + 2.2vw, 3.25rem); /* 28 → 52 */
 
   /* Panneaux sombres (effet Pragma) et pages de contenu */
-  --panel-inset: 4vw; /* retrait latéral avant ouverture complète */
+  --panel-inset: 0; /* panneaux noirs pleine largeur dès l arrivée (Veloraskin) */
   --manifesto-size: clamp(1.75rem, 1rem + 3vw, 3.75rem); /* 28 → 60 */
-  --page-title-size: clamp(3rem, 1.4rem + 7vw, 8rem); /* 48 → 128 */
+  --page-title-size: var(--text-h1); /* titres de page à la taille Veloraskin */
   --stack-card-top: calc(var(--header-h) + var(--space-6));
   --stack-card-step: var(--space-4);
   --footer-word-ssr: min(13vw, 12rem);

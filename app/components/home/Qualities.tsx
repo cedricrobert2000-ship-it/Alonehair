@@ -1,65 +1,36 @@
-import {Image} from '@shopify/hydrogen';
-import {SiteImg} from '~/components/ui/SiteImg';
-import type {SiteImage} from '~/lib/site-images';
+import {TextLink} from '~/components/ui/TextLink';
 
 type Quality = {handle: string; title: string; text?: string | null};
-type Img = {url: string; altText?: string | null; width?: number | null; height?: number | null};
 
 /**
- * Bloc « qualités » façon Organic Care : grand titre, phrase + mot en
- * italique, grande photo ovale, et les engagements (métaobjets home_promise)
- * en cartes posées autour de la photo. Sur mobile, les cartes passent dessous.
+ * Bloc « engagements » façon Veloraskin (« At Velora, we believe… ») :
+ * une phrase centrée avec un mot en italique, et les engagements
+ * (métaobjets home_promise) en cartes grises posées en quinconce autour.
+ * Sur mobile, les cartes passent en grille sous la phrase.
  */
-export function Qualities({
-  qualities,
-  image,
-  siteImage,
-  text,
-}: {
-  qualities: Quality[];
-  image?: Img | null;
-  /** image du dossier public/images, prioritaire sur la photo Shopify */
-  siteImage?: SiteImage | null;
-  text?: string | null;
-}) {
+export function Qualities({qualities, text}: {qualities: Quality[]; text?: string | null}) {
   if (!qualities.length) return null;
   return (
-    <section className="qualities section" aria-labelledby="qualities-title">
-      <div className="container qualities__inner">
-        <div className="qualities__head" data-reveal>
-          <h2 className="qualities__title" id="qualities-title">
-            <span>Naturels, faits main,</span> <span>sur commande</span>
+    <section className="believe section" aria-labelledby="believe-title">
+      <div className="container believe__inner">
+        <div className="believe__head" data-reveal>
+          <h2 className="believe__title" id="believe-title">
+            Chez <span className="accent">Alone Hair,</span> chaque perruque est unique
           </h2>
-          <div className="qualities__sub">
-            {text && <p>{text}</p>}
-            <p className="qualities__accent">single donor.</p>
-          </div>
+          {text && <p className="believe__text">{text}</p>}
+          <TextLink to="/pages/a-propos">Notre histoire</TextLink>
         </div>
-
-        <svg className="qualities__curve" viewBox="0 0 400 420" fill="none" aria-hidden="true">
-          <path d="M2 12C190-8 395 40 398 210c2 120-60 190-110 205" stroke="currentColor" strokeWidth="1" />
-        </svg>
-
-        <div className="qualities__stage">
-          <div className="qualities__oval">
-            {siteImage ? (
-              <SiteImg image={siteImage} sizes="(min-width: 1024px) 70vw, 100vw" />
-            ) : (
-              image && <Image data={image} alt={image.altText ?? ''} sizes="(min-width: 1024px) 60vw, 100vw" loading="lazy" />
-            )}
-          </div>
-          <ul className="qualities__cards" data-reveal-group>
-            {qualities.slice(0, 4).map((q, i) => (
-              <li key={q.handle} className={`quality quality--${i + 1}`}>
-                <span className="quality__icon">
-                  <QualityIcon handle={q.handle} />
-                </span>
-                <p className="quality__title">{q.title}</p>
-                {q.text && <p className="quality__text">{q.text}</p>}
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className="believe__cards" data-reveal-group>
+          {qualities.slice(0, 4).map((q, i) => (
+            <li key={q.handle} className={`believe-card believe-card--${i + 1}`} style={{'--i': i} as React.CSSProperties}>
+              <span className="believe-card__icon">
+                <QualityIcon handle={q.handle} />
+              </span>
+              <p className="believe-card__title">{q.title}</p>
+              {q.text && <p className="believe-card__text">{q.text}</p>}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
