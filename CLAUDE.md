@@ -43,8 +43,8 @@ Langue du site et des réponses : **français**.
 Direction : **luxe éditorial, minimal, lumineux**. Beaucoup de blanc, grandes photos portées, typographie fine, très peu d'ornements. Le produit (les cheveux) est la star.
 
 **Références visuelles** (captures dans `references/`) :
-- direction artistique d'ensemble (décision du 28/11/2026) : template Webflow *Veloraskin* (veloraskin.webflow.io) — angles droits, fonds gris clair, encarts blancs sur les photos, titres en minuscules de graisse normale ;
-- *Organic Care* (organic-care-template.webflow.io) reste la source de quelques blocs de contenu (pages Entretien, FAQ, À propos).
+- accueil : template Webflow *Organic Care* (organic-care-template.webflow.io) ;
+- fiche produit et collection : template Webflow *Veloraskin* (veloraskin.webflow.io).
 S'inspirer de leur structure, de leurs espacements et de leurs interactions, **sans copier** textes, images ni logos. Le système de design validé est visible sur la route `/styleguide` : toute nouvelle page doit l'utiliser.
 
 - **Couleurs** : noir `#0C0C0C` (texte), blanc `#FFFFFF` (fond), gris de texte secondaire = noir à 65 % d'opacité. Les accents viennent des photos, pas de l'interface.
@@ -53,9 +53,7 @@ S'inspirer de leur structure, de leurs espacements et de leurs interactions, **s
   - Boutons et liens : MAJUSCULES, 12 px, 500, `letter-spacing: 0.18em`, soulignement fin animé.
 - **Largeur max du contenu** : 1220 px ; gouttière 16 px sur mobile, 80 px sur desktop.
 - **Photos** : ratio portrait 3:4 pour les cartes produit, avec une deuxième photo au survol (desktop).
-- **En-tête** (Veloraskin) : barre utilitaire fine (recherche à gauche, liens d'aide à droite), puis en-tête blanc collant : logo, menu, icônes.
-- **Vidéo hero** (Veloraskin) : vidéo pleine largeur sous l'en-tête, encart blanc en bas à gauche (titre noir + ligne grise + lien) ; sur mobile, l'encart passe sous la vidéo. « ALONE HAIR » en texte géant reste dans le pied de page.
-- **Formes** : angles droits partout (`--radius-card: 0`), fonds gris clair `--color-surface` pour les photos produit, cartes et champs.
+- **Vidéo hero** (façon Organic Care) : plein écran sous l'en-tête transparent, voile noir à 30 %, phrase + lien en bas à gauche, puis « ALONE HAIR » en texte géant (police du site) sur toute la largeur.
 - **Ton** : vouvoiement, phrases courtes, chaleureux et premium. Pas d'emoji.
 - **Animations** : discrètes (fondu ou léger glissement au scroll, 300–500 ms). Respecter `prefers-reduced-motion`.
 

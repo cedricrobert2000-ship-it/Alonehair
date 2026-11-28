@@ -86,7 +86,7 @@ export default function Page() {
     <article className="content-page">
       <header className="content-page__head container" data-reveal>
         <p className="eyebrow">Alone Hair</p>
-        <h1 className="h1">{page.title}</h1>
+        <h1 className="display">{page.title}</h1>
       </header>
 
       {hero?.video && (

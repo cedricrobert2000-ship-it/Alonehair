@@ -25,8 +25,8 @@ export function Header({header, isLoggedIn, cart, publicStoreDomain}: HeaderProp
   const {shop, menu} = header;
   const domains = [shop.primaryDomain?.url, publicStoreDomain];
   const [scrolled, setScrolled] = useState(false);
-  // En-tête toujours blanc et plein (Veloraskin) : plus de mode transparent sur l'accueil
-  const overlay = false;
+  // Sur l'accueil, l'en-tête est transparent au-dessus de la vidéo (Organic Care)
+  const overlay = useLocation().pathname === '/';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -36,8 +36,6 @@ export function Header({header, isLoggedIn, cart, publicStoreDomain}: HeaderProp
   }, []);
 
   return (
-    <>
-    <UtilityBar />
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}${overlay ? ' is-overlay' : ''}`}>
       <div className="site-header__inner container container--wide">
         <MobileMenuToggle />
@@ -56,44 +54,8 @@ export function Header({header, isLoggedIn, cart, publicStoreDomain}: HeaderProp
         <HeaderCtas isLoggedIn={isLoggedIn} cart={cart} />
       </div>
     </header>
-    </>
   );
 }
-
-/**
- * Barre utilitaire au-dessus de l'en-tête (Veloraskin) : recherche à gauche,
- * liens d'aide à droite. Elle défile avec la page ; l'en-tête reste collé.
- */
-function UtilityBar() {
-  const {open} = useAside();
-  return (
-    <div className="utility-bar">
-      <div className="utility-bar__inner container container--wide">
-        <button type="button" className="utility-bar__search" onClick={() => open('search')}>
-          <IconSearch />
-          <span>Rechercher</span>
-        </button>
-        <nav aria-label="Aide">
-          <ul className="utility-bar__links">
-            {UTILITY_LINKS.map((l) => (
-              <li key={l.to}>
-                <NavLink to={l.to} prefetch="intent">
-                  {l.label}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
-    </div>
-  );
-}
-
-const UTILITY_LINKS = [
-  {to: '/account/orders', label: 'Suivre ma commande'},
-  {to: '/pages/faq', label: 'Aide'},
-  {to: '/pages/contact', label: 'Contact'},
-];
 
 function DesktopItem({item, domains}: {item: MenuItem; domains: Array<string | null | undefined>}) {
   const [open, setOpen] = useState(false);

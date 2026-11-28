@@ -455,10 +455,9 @@ html.is-locked body {
   width: 100%;
   min-height: var(--control-h);
   padding: 0 var(--field-px);
-  /* Veloraskin : champs gris pleins, sans bordure au repos */
-  border: var(--border-w) solid transparent;
+  border: var(--border-w) solid var(--color-line);
   border-radius: var(--radius-0);
-  background-color: var(--color-surface);
+  background: var(--color-bg);
   color: var(--color-ink);
   font: inherit;
   font-size: var(--field-font-size);
@@ -1046,22 +1045,7 @@ html.is-locked body {
   gap: var(--space-2);
 }
 
-/* Titre sur deux lignes : noir puis gris (Veloraskin) */
-.banner__title {
-  display: grid;
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--banner-title-size);
-  font-weight: var(--weight-regular);
-  line-height: var(--leading-tight);
-  letter-spacing: var(--tracking-h1);
-}
-
-.banner__sub {
-  color: var(--color-ink-soft);
-}
-
-.banner .banner__pause {
+.banner__pause {
   position: absolute;
   right: var(--gutter-wide);
   bottom: var(--gutter-wide);
@@ -1089,7 +1073,7 @@ html.is-locked body {
     gap: var(--space-6);
   }
 
-  .banner .banner__pause {
+  .banner__pause {
     top: var(--space-3);
     right: var(--space-3);
     bottom: auto;
@@ -1150,8 +1134,7 @@ html.is-locked body {
   content: '';
   position: absolute;
   inset: 0;
-  /* Veloraskin : titre blanc en haut à gauche, léger dégradé derrière */
-  background: linear-gradient(to bottom, var(--color-photo-shade), transparent 40%);
+  background: linear-gradient(to top, var(--color-photo-shade), transparent 45%);
 }
 
 .catcard__label {
@@ -1159,7 +1142,7 @@ html.is-locked body {
   z-index: var(--z-base);
   left: var(--space-5);
   right: var(--space-5);
-  top: var(--space-5);
+  bottom: var(--space-5);
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
@@ -1185,7 +1168,7 @@ html.is-locked body {
   .catcard__label {
     left: var(--space-3);
     right: var(--space-3);
-    top: var(--space-3);
+    bottom: var(--space-3);
   }
 
   .catcard__title {

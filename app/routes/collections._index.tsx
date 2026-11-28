@@ -27,7 +27,7 @@ export default function Collections() {
     <div className="plp">
       <header className="plp__head container container--wide" data-reveal>
         <p className="eyebrow">Boutique</p>
-        <h1 className="h1 plp__title">Nos collections</h1>
+        <h1 className="display plp__title">Nos collections</h1>
       </header>
       <div className="container container--wide section--sm">
         <ul className="cat-grid cat-grid--wide" data-reveal-group>
