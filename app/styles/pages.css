@@ -10,7 +10,9 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: 100svh;
+  /* Cadre 16:9 qui suit la largeur de l'écran : la vidéo (16:9) s'affiche
+     en entier, sans recadrage, centrée */
+  aspect-ratio: var(--hero-ratio);
   margin-top: calc(-1 * var(--header-h));
   overflow: hidden;
   background: var(--color-ink);
@@ -26,6 +28,26 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
+}
+
+/* Mobile : le cadre 16:9 est bas ; le texte passe sous la vidéo, sur fond noir */
+@media (max-width: 767px) {
+  .hero {
+    display: block;
+    aspect-ratio: auto;
+    /* la vidéo commence sous l'en-tête (posé sur le fond noir du hero) */
+    padding-top: var(--header-h);
+  }
+
+  .hero__media {
+    position: relative;
+    aspect-ratio: var(--hero-ratio);
+  }
+
+  .hero__content {
+    padding-top: var(--space-6);
+  }
 }
 
 /* filtre léger pour la lisibilité du texte blanc (Organic Care : noir 20 %) */

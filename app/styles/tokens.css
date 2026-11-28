@@ -219,6 +219,7 @@
   --gallery-dot: 6px;
 
   /* Hero (Organic Care) et page hero */
+  --hero-ratio: 16 / 9; /* cadre de la vidéo du hero */
   --hero-text-w: 42rem;
   --hero-brand-leading: 0.9;
   --hero-brand-tracking: -0.035em;
