@@ -1,3 +1,4 @@
+import {PageVideoHero} from '~/components/content/PageVideoHero';
 import {useState} from 'react';
 import {Form, Link, useNavigation, useSubmit} from 'react-router';
 import {Pagination} from '@shopify/hydrogen';
@@ -49,6 +50,7 @@ export function CollectionView({
 
   return (
     <div className="plp">
+      <PageVideoHero />
       <header className="plp__head container container--wide" data-reveal>
         <p className="eyebrow">{eyebrow}</p>
         <h1 className="display plp__title">{title}</h1>

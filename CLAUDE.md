@@ -56,6 +56,7 @@ S'inspirer de leur structure, de leurs espacements et de leurs interactions, **s
 - **Largeur max du contenu** : 1220 px ; gouttière 16 px sur mobile, 80 px sur desktop.
 - **Photos** : ratio portrait 3:4 pour les cartes produit, avec une deuxième photo au survol (desktop).
 - **Vidéo hero** (comme le site actuel) : vidéo qui remplit tout l'écran (hauteur du viewport, `object-fit: cover`, cadrage `--hero-focus`), sous l'en-tête transparent ; en bas à gauche « ALONE HAIR » en Noto Sans ExtraLight espacé, la phrase, puis un bouton blanc. Vidéos d'iPhone : toujours converties du HDR en SDR (`public/images/LISEZMOI.md`).
+- **Hero vidéo des pages** (comme le site actuel) : sur les collections et Contact, vidéo de marque « Anne » sous l'en-tête blanc, même bloc texte que l'accueil (`PageVideoHero`, `SITE_VIDEOS.heroPages`) ; le h1 de la page reste en dessous.
 - **Ton** : vouvoiement, phrases courtes, chaleureux et premium. Pas d'emoji.
 - **Animations** : discrètes (fondu ou léger glissement au scroll, 300–500 ms). Respecter `prefers-reduced-motion`.
 

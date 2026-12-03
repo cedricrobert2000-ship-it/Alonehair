@@ -1,3 +1,4 @@
+import {PageVideoHero} from '~/components/content/PageVideoHero';
 import {Link, useLoaderData} from 'react-router';
 import type {Route} from './+types/collections._index';
 import {Image} from '@shopify/hydrogen';
@@ -25,6 +26,7 @@ export default function Collections() {
   const {collections} = useLoaderData<typeof loader>();
   return (
     <div className="plp">
+      <PageVideoHero />
       <header className="plp__head container container--wide" data-reveal>
         <p className="eyebrow">Boutique</p>
         <h1 className="display plp__title">Nos collections</h1>

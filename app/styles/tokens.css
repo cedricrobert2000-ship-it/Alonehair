@@ -224,6 +224,7 @@
   --gallery-dot: 6px;
 
   /* Hero (Organic Care) et page hero */
+  --page-vhero-h: calc(85svh - var(--header-h)); /* hero vidéo des pages */
   --hero-focus: 50% 40%; /* cadrage de la vidéo portrait dans le hero */
   --hero-title-size: clamp(2.25rem, 1.6rem + 2.6vw, 4rem); /* 36 → 64 */
   --hero-title-tracking: 0.06em;

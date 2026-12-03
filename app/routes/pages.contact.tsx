@@ -1,6 +1,7 @@
 import {Link, useLoaderData} from 'react-router';
 import type {Route} from './+types/pages.contact';
 import {Manifesto, PageIntro} from '~/components/content/ContentBlocks';
+import {PageVideoHero} from '~/components/content/PageVideoHero';
 import {Button} from '~/components/ui';
 import {CONTACT, FAQ} from '~/content/pages';
 import {loadPageSeo} from '~/lib/content-page';
@@ -41,6 +42,7 @@ export default function Contact() {
   useLoaderData<typeof loader>();
   return (
     <article className="content-page-v2">
+      <PageVideoHero />
       <PageIntro title={CONTACT.title} lead={CONTACT.lead} images={CONTACT.strip} />
 
       <section className="container contact-v2" aria-labelledby="contact-channels">

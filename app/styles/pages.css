@@ -114,6 +114,48 @@
   }
 }
 
+/* Hero vidéo des pages (collections, Contact), comme le site actuel :
+   sous l'en-tête blanc, hauteur liée à l'écran, texte en bas à gauche */
+.page-vhero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: var(--page-vhero-h);
+  overflow: hidden;
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+.page-vhero__media {
+  position: absolute;
+  inset: 0;
+}
+
+.page-vhero__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-hero-veil);
+  pointer-events: none;
+}
+
+.page-vhero__content {
+  position: relative;
+  width: 100%;
+  padding-bottom: var(--hero-pad-bottom);
+}
+
+.page-vhero__toggle {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--gutter-wide);
+  z-index: var(--z-base);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-size: var(--text-2xs);
+}
+
 /* Page hero (pages de contenu) : vidéo de marque dans un large cadre */
 .page-hero__frame {
   position: relative;

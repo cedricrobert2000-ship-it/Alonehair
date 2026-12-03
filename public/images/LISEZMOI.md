@@ -64,3 +64,11 @@ ffmpeg -i hero.mp4 -frames:v 1 -c:v libwebp -quality 80 hero-poster.webp
 ffmpeg -i hero-mobile.mp4 -frames:v 1 -c:v libwebp -quality 80 hero-poster-mobile.webp
 ```
 
+
+## Vidéo des autres pages (collections, Contact)
+
+Comme sur le site actuel, les pages collection (`/collections`, `/collections/…`) et Contact
+commencent par un hero vidéo « ALONE HAIR / Designed to be rare / Découvrir nos produits ».
+Fichiers dans `public/videos/pages/` : `marque.mp4` (ordinateur, 1440 px), `marque-mobile.mp4`
+(mobile, 540×960) et leurs images d'attente. Pour le retirer : `heroPages: null` dans
+`SITE_VIDEOS` (`app/lib/site-images.ts`).
