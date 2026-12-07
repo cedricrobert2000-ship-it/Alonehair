@@ -11,7 +11,7 @@ export function NewsletterForm() {
   return (
     <div className="newsletter">
       <p className="eyebrow">La lettre Alone Hair</p>
-      <p className="newsletter__title">Conseils d’entretien, nouvelles pièces et coulisses, une fois par mois.</p>
+      <p className="newsletter__title">Recevez nos nouveautés en avant-première.</p>
       {done ? (
         <p className="newsletter__done" role="status">
           Merci, votre inscription est confirmée.
