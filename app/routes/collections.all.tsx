@@ -5,7 +5,7 @@ import type {ProductSortKeys} from '@shopify/hydrogen/storefront-api-types';
 import {PRODUCT_CARD_FRAGMENT} from '~/components/ui';
 import {CollectionView} from '~/components/collection/CollectionView';
 import {parseCollectionParams} from '~/lib/collection';
-import {seoMeta} from '~/lib/seo';
+import {seoMeta, SITE_ORIGIN} from '~/lib/seo';
 
 /** Produits techniques à ne jamais montrer dans la liste (option payante). */
 const HIDDEN = ['option-layers'];
@@ -35,7 +35,7 @@ export async function loader({context, request}: Route.LoaderArgs) {
   return {
     products: {...products, nodes: products.nodes.filter((p) => !HIDDEN.includes(p.handle))},
     sort: sort.value,
-    origin: url.origin,
+    origin: SITE_ORIGIN,
     filtered: url.searchParams.has('sort'),
   };
 }

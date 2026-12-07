@@ -26,7 +26,7 @@ import {ProductGallery, type GalleryMedia} from '~/components/product/ProductGal
 import {AddToCart} from '~/components/product/AddToCart';
 import {formatMoney, formatPriceRange} from '~/lib/format';
 import {findShade, sectionByTitle, splitDescription, tiktokId} from '~/lib/product';
-import {breadcrumbLd, seoMeta, stripHtml} from '~/lib/seo';
+import {breadcrumbLd, seoMeta, stripHtml, SITE_ORIGIN} from '~/lib/seo';
 import {ENTRETIEN} from '~/content/pages';
 
 /** Produit non listé ajouté au panier quand la cliente coche « Layers ». */
@@ -44,6 +44,8 @@ export const meta: Route.MetaFunction = ({data}) => {
     description: product.seo.description || product.description,
     url: canonical,
     type: 'product',
+    // produit technique (option Layers ajoutée au panier) : pas d'indexation
+    noindex: product.handle === LAYERS_HANDLE,
     image: image?.__typename === 'MediaImage' ? image.image : null,
     jsonLd: [
       {
@@ -54,12 +56,19 @@ export const meta: Route.MetaFunction = ({data}) => {
         brand: {'@type': 'Brand', name: product.vendor || 'Alone Hair'},
         image: product.media.nodes.flatMap((m) => (m.__typename === 'MediaImage' && m.image ? [m.image.url] : [])),
         sku: v?.sku || undefined,
+        // caractéristiques lisibles par Google et les assistants IA (options Shopify)
+        additionalProperty: product.options
+          .filter((o) => o.optionValues.length > 0)
+          .map((o) => ({'@type': 'PropertyValue', name: o.name, value: o.optionValues.map((x) => x.name).join(', ')})),
         offers: {
           '@type': 'AggregateOffer',
           priceCurrency: product.priceRange.minVariantPrice.currencyCode,
           lowPrice: product.priceRange.minVariantPrice.amount,
           highPrice: product.priceRange.maxVariantPrice.amount,
+          offerCount: product.options.reduce((n, o) => n * Math.max(1, o.optionValues.length), 1),
           availability: product.availableForSale ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+          itemCondition: 'https://schema.org/NewCondition',
+          seller: {'@type': 'Organization', name: 'Alone Hair', url: SITE_ORIGIN},
           url: canonical,
         },
       },
@@ -85,7 +94,7 @@ async function loadCriticalData({context, params, request}: Route.LoaderArgs) {
   if (!product?.id) throw new Response(null, {status: 404});
   redirectIfHandleIsLocalized(request, {handle, data: product});
 
-  const origin = new URL(request.url).origin;
+  const origin = SITE_ORIGIN;
   // Lien avec des options (partagé, retour de panier…) : elles comptent comme choisies
   const preselected = getSelectedProductOptions(request).length > 0;
   const collection = product.collections.nodes.find((c) => !SKIP_BREADCRUMB.includes(c.handle));

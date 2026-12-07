@@ -5,7 +5,7 @@ import {redirectIfHandleIsLocalized} from '~/lib/redirect';
 import {PRODUCT_CARD_FRAGMENT} from '~/components/ui';
 import {CollectionView} from '~/components/collection/CollectionView';
 import {parseCollectionParams} from '~/lib/collection';
-import {breadcrumbLd, seoMeta} from '~/lib/seo';
+import {breadcrumbLd, seoMeta, SITE_ORIGIN} from '~/lib/seo';
 
 export const meta: Route.MetaFunction = ({data}) => {
   if (!data) return [{title: 'Alone Hair'}];
@@ -18,6 +18,22 @@ export const meta: Route.MetaFunction = ({data}) => {
     // pages filtrées / triées : pas d'indexation (évite le contenu dupliqué)
     noindex: data.filtered,
     jsonLd: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: collection.title,
+        url: `${origin}/collections/${collection.handle}`,
+        inLanguage: 'fr-FR',
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: collection.products.nodes.slice(0, 24).map((p, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            url: `${origin}/products/${p.handle}`,
+            name: p.title,
+          })),
+        },
+      },
       breadcrumbLd(origin, [
         {name: 'Accueil', path: '/'},
         {name: collection.title, path: `/collections/${collection.handle}`},
@@ -45,7 +61,7 @@ export async function loader({context, params, request}: Route.LoaderArgs) {
     collection,
     sort: sort.value,
     activeFilters,
-    origin: url.origin,
+    origin: SITE_ORIGIN,
     filtered: activeFilters.length > 0 || url.searchParams.has('sort'),
   };
 }

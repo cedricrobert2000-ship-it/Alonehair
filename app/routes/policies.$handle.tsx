@@ -1,7 +1,7 @@
 import {Link, useLoaderData} from 'react-router';
 import type {Route} from './+types/policies.$handle';
 import {type Shop} from '@shopify/hydrogen/storefront-api-types';
-import {seoMeta} from '~/lib/seo';
+import {seoMeta, SITE_ORIGIN, policyTitle} from '~/lib/seo';
 
 type SelectedPolicies = keyof Pick<
   Shop,
@@ -9,7 +9,7 @@ type SelectedPolicies = keyof Pick<
 >;
 
 export const meta: Route.MetaFunction = ({data}) =>
-  seoMeta({title: data?.policy.title, description: data?.policy.body, url: data?.url});
+  seoMeta({title: data ? policyTitle(data.policy.handle, data.policy.title) : undefined, description: data?.policy.body, url: data?.url});
 
 export async function loader({params, context, request}: Route.LoaderArgs) {
   if (!params.handle) {
@@ -38,7 +38,7 @@ export async function loader({params, context, request}: Route.LoaderArgs) {
     throw new Response('Could not find the policy', {status: 404});
   }
 
-  return {policy, url: `${new URL(request.url).origin}/policies/${policy.handle}`};
+  return {policy, url: `${SITE_ORIGIN}/policies/${policy.handle}`};
 }
 
 export default function Policy() {
@@ -50,7 +50,7 @@ export default function Policy() {
         <p className="eyebrow">
           <Link to="/policies">Informations légales</Link>
         </p>
-        <h1 className="h1">{policy.title}</h1>
+        <h1 className="h1">{policyTitle(policy.handle, policy.title)}</h1>
       </header>
       <div className="container content-page__body">
         <div className="prose rte" dangerouslySetInnerHTML={{__html: policy.body}} />

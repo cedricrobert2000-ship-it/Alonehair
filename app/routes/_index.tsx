@@ -1,3 +1,4 @@
+import {CONTACT} from '~/content/pages';
 import {Link, useLoaderData, useRouteLoaderData} from 'react-router';
 import type {RootLoader} from '~/root';
 import type {Route} from './+types/_index';
@@ -10,7 +11,7 @@ import {
   TextLink,
   type ProductCardData,
 } from '~/components/ui';
-import {seoMeta} from '~/lib/seo';
+import {seoMeta, SITE_ORIGIN, DEFAULT_OG_IMAGE,stripHtml} from '~/lib/seo';
 import {HERO_FIELDS_FRAGMENT, parseHero} from '~/lib/hero';
 import {BrandVideo} from '~/components/ui/BrandVideo';
 import {SITE_IMAGES, SITE_VIDEOS} from '~/lib/site-images';
@@ -23,7 +24,6 @@ import {ProductCarousel} from '~/components/ui/ProductCarousel';
 import {Manifesto} from '~/components/content/ContentBlocks';
 import {Button} from '~/components/ui/Button';
 import {toPath} from '~/lib/url';
-import {stripHtml} from '~/lib/seo';
 
 /** Collections mises en avant dans « Nos collections » (CLAUDE.md §7). */
 const CATEGORY_HANDLES = ['perruques', 'perruque-indetectable-13x6', 'bundles', 'laces-closures'];
@@ -38,11 +38,32 @@ export const meta: Route.MetaFunction = ({data}) =>
       ? [
           {
             '@context': 'https://schema.org',
-            '@type': 'Organization',
+            '@type': 'OnlineStore',
+            '@id': `${data.origin}/#organisation`,
             name: data.shop.name,
             url: data.origin,
             logo: `${data.origin}/brand/logo-alone-hair.png`,
-            sameAs: ['https://www.instagram.com/alone_hair', 'https://www.tiktok.com/@alonehair'],
+            image: DEFAULT_OG_IMAGE.url,
+            description: data.shop.description || undefined,
+            slogan: 'Designed to be rare',
+            areaServed: {'@type': 'Country', name: 'France'},
+            currenciesAccepted: 'EUR',
+            knowsLanguage: 'fr',
+            sameAs: CONTACT.channels.map((c) => c.href),
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            '@id': `${data.origin}/#site`,
+            name: data.shop.name,
+            url: data.origin,
+            inLanguage: 'fr-FR',
+            publisher: {'@id': `${data.origin}/#organisation`},
+            potentialAction: {
+              '@type': 'SearchAction',
+              target: {'@type': 'EntryPoint', urlTemplate: `${data.origin}/search?q={search_term_string}`},
+              'query-input': 'required name=search_term_string',
+            },
           },
         ]
       : [],
@@ -59,7 +80,7 @@ export async function loader({context, request}: Route.LoaderArgs) {
       cat4: CATEGORY_HANDLES[3],
     },
   });
-  const origin = new URL(request.url).origin;
+  const origin = SITE_ORIGIN;
   const bestSellers = (data.bestSellers?.products.nodes ?? []) as ProductCardData[];
   return {
     ...data,

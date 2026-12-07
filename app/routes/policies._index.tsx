@@ -1,3 +1,4 @@
+import {policyTitle} from '~/lib/seo';
 import {useLoaderData, Link} from 'react-router';
 import type {Route} from './+types/policies._index';
 import type {PoliciesQuery, PolicyItemFragment} from 'storefrontapi.generated';
@@ -30,7 +31,7 @@ export default function Policies() {
       <div>
         {policies.map((policy) => (
           <fieldset key={policy.id}>
-            <Link to={`/policies/${policy.handle}`}>{policy.title}</Link>
+            <Link to={`/policies/${policy.handle}`}>{policyTitle(policy.handle, policy.title)}</Link>
           </fieldset>
         ))}
       </div>

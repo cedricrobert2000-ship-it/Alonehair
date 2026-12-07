@@ -1,3 +1,4 @@
+import {policyTitle} from '~/lib/seo';
 import {Suspense} from 'react';
 import {Await, Link} from 'react-router';
 import type {FooterQuery, HeaderQuery} from 'storefrontapi.generated';
@@ -59,6 +60,11 @@ export function Footer({footer: footerPromise, header, publicStoreDomain}: Foote
                 </Link>
               </li>
             ))}
+            <li>
+              <Link to="/blogs/infos" prefetch="intent">
+                Le journal
+              </Link>
+            </li>
           </FooterCol>
           <Suspense fallback={null}>
             <Await resolve={footerPromise} errorElement={null}>
@@ -74,7 +80,7 @@ export function Footer({footer: footerPromise, header, publicStoreDomain}: Foote
                   <FooterCol title="Informations">
                     {policies.map((p) => (
                       <li key={p!.id}>
-                        <Link to={`/policies/${p!.handle}`}>{p!.title}</Link>
+                        <Link to={`/policies/${p!.handle}`}>{policyTitle(p!.handle, p!.title)}</Link>
                       </li>
                     ))}
                   </FooterCol>

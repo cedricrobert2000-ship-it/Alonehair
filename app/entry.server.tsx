@@ -62,6 +62,11 @@ export default async function handleRequest(
 
   responseHeaders.set('Content-Type', 'text/html');
   responseHeaders.set('Content-Security-Policy', header);
+  // Aperçus Oxygen : jamais indexés (seul alonehair.com doit apparaître dans Google)
+  const host = new URL(request.url).hostname;
+  if (host.endsWith('.myshopify.dev') || host.endsWith('.myshopify.com')) {
+    responseHeaders.set('X-Robots-Tag', 'noindex, nofollow');
+  }
 
   return new Response(body, {
     headers: responseHeaders,

@@ -2,7 +2,7 @@ import {useLoaderData} from 'react-router';
 import type {Route} from './+types/pages.a-propos';
 import {Image} from '@shopify/hydrogen';
 import {ABOUT} from '~/content/a-propos';
-import {breadcrumbLd, seoMeta} from '~/lib/seo';
+import {breadcrumbLd, seoMeta, SITE_ORIGIN} from '~/lib/seo';
 import aboutStyles from '~/styles/about.css?url';
 
 /**
@@ -21,6 +21,23 @@ export const meta: Route.MetaFunction = ({data}) =>
     image: ABOUT.heroImage,
     jsonLd: data
       ? [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'AboutPage',
+            url: data.url,
+            inLanguage: 'fr-FR',
+            about: {
+              '@type': 'Organization',
+              '@id': `${data.origin}/#organisation`,
+              name: 'Alone Hair',
+              url: data.origin,
+              // fondatrices citées sur la page (app/content/a-propos.ts)
+              founder: [
+                {'@type': 'Person', name: 'Anne'},
+                {'@type': 'Person', name: 'Noémie', jobTitle: 'Coloriste'},
+              ],
+            },
+          },
           breadcrumbLd(data.origin, [
             {name: 'Accueil', path: '/'},
             {name: 'À propos', path: '/pages/a-propos'},
@@ -31,7 +48,7 @@ export const meta: Route.MetaFunction = ({data}) =>
 
 export async function loader({context, request}: Route.LoaderArgs) {
   const data = await context.storefront.query(ABOUT_QUERY, {cache: context.storefront.CacheShort()});
-  const origin = new URL(request.url).origin;
+  const origin = SITE_ORIGIN;
   const field = (n: {fields: Array<{key: string; value?: string | null}>}, k: string) =>
     n.fields.find((f) => f.key === k)?.value ?? null;
   return {

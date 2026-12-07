@@ -2,7 +2,7 @@ import {useLoaderData} from 'react-router';
 import type {Route} from './+types/pages.$handle';
 import {redirectIfHandleIsLocalized} from '~/lib/redirect';
 import {Accordion, Button, TextLink} from '~/components/ui';
-import {seoMeta, stripHtml} from '~/lib/seo';
+import {seoMeta, stripHtml, SITE_ORIGIN} from '~/lib/seo';
 import {HERO_FIELDS_FRAGMENT, parseHero} from '~/lib/hero';
 import {BrandVideo} from '~/components/ui/BrandVideo';
 
@@ -50,7 +50,7 @@ async function loadCriticalData({context, request, params}: Route.LoaderArgs) {
   redirectIfHandleIsLocalized(request, {handle: params.handle, data: page});
 
   const url = new URL(request.url);
-  return {page, hero: parseHero(hero), url: `${url.origin}/pages/${page.handle}`};
+  return {page, hero: parseHero(hero), url: `${SITE_ORIGIN}/pages/${page.handle}`};
 }
 
 /**

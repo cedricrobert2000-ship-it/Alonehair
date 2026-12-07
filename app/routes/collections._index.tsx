@@ -2,7 +2,7 @@ import {PageVideoHero} from '~/components/content/PageVideoHero';
 import {Link, useLoaderData} from 'react-router';
 import type {Route} from './+types/collections._index';
 import {Image} from '@shopify/hydrogen';
-import {seoMeta} from '~/lib/seo';
+import {seoMeta, SITE_ORIGIN} from '~/lib/seo';
 
 /** Collections techniques, jamais affichées dans la liste. */
 const HIDDEN = ['nos-wigs', 'best-sellers'];
@@ -18,7 +18,7 @@ export async function loader({context, request}: Route.LoaderArgs) {
   const {collections} = await context.storefront.query(COLLECTIONS_QUERY, {cache: context.storefront.CacheShort()});
   return {
     collections: collections.nodes.filter((c) => !HIDDEN.includes(c.handle)),
-    origin: new URL(request.url).origin,
+    origin: SITE_ORIGIN,
   };
 }
 
