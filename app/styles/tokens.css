@@ -20,7 +20,7 @@
   --color-pill: #ededed; /* sélecteurs de variantes au repos */
   --color-on-ink: #ffffff; /* texte sur fond noir ou photo */
   /* Noir profond des sections sombres (repris de Pragma Studio : #111 / #000) */
-  --color-deep: #111111;
+  --color-deep: #020202; /* noir très profond des sections sombres (pied de page, manifeste, écran de chargement) */
   --color-deep-black: #000000;
   --color-on-deep-soft: rgb(255 255 255 / 0.6);
   --color-on-deep-mute: rgb(255 255 255 / 0.22); /* mots pas encore « remplis » */
@@ -228,6 +228,7 @@
   --journal-lead-w: 44rem; /* blog */
   --post-w: 46rem; /* largeur de lecture d'un article */
   --post-image-w: 72rem;
+  --qualities-focus: 50% 22%; /* cadrage de la photo ovale du bloc engagements */
   --hero-focus: 50% 40%; /* cadrage de la vidéo portrait dans le hero */
   --hero-title-size: clamp(2.25rem, 1.6rem + 2.6vw, 4rem); /* 36 → 64 */
   --hero-title-tracking: 0.06em;

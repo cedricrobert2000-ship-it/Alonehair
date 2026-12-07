@@ -1,6 +1,6 @@
 # Articles du journal (brouillons)
 
-Rédigés le 7/12/2026 uniquement à partir des textes déjà publiés sur le site
+Publiés le 7/12/2026 dans le blog « Infos » (Shopify). Rédigés uniquement à partir des textes déjà publiés sur le site
 (FAQ, Entretien, À propos, descriptions des collections) : aucun chiffre ni
 promesse nouvelle. À relire par les propriétaires avant publication.
 

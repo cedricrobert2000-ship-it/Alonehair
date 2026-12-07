@@ -18,7 +18,7 @@ export function PageVideoHero({
   return (
     <section className="page-vhero" aria-label="Alone Hair">
       <div className="page-vhero__media">
-        <BrandVideo video={media.video} videoMobile={media.videoMobile} className="hero__video" controlClassName="page-vhero__toggle" />
+        <BrandVideo video={media.video} videoMobile={media.videoMobile} className="hero__video" controlClassName="page-vhero__toggle" controls={false} />
       </div>
       <div className="page-vhero__content container">
         <div className="hero__text">

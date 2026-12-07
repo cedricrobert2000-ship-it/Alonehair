@@ -44,5 +44,4 @@ Dans Shopify, avant ou juste après la bascule :
    les jours suivants ; dans « Paramètres de livraison et de retour », déclarer la livraison
    offerte en France / UE et les échanges sous 14 jours (sans remboursement) — ces informations ne
    sont volontairement pas codées en dur dans le site.
-3. **Blog** : publier les articles de `docs/blog/` (blog « Infos ») après relecture ; tant que le
-   blog est vide, il reste en noindex.
+3. **Blog** : 5 articles publiés le 7/12/2026 dans le blog « Infos » (textes dans `docs/blog/`).

@@ -14,11 +14,14 @@ export function BrandVideo({
   videoMobile,
   className,
   controlClassName = 'brand-video__toggle',
+  controls = true,
 }: {
   video: HeroVideo;
   videoMobile?: HeroVideo | null;
   className?: string;
   controlClassName?: string;
+  /** bouton Pause / Lecture (retiré sur les héros, à la demande des propriétaires) */
+  controls?: boolean;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -35,12 +38,16 @@ export function BrandVideo({
     el.muted = true;
     el.defaultMuted = true;
     el.playsInline = true;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
     // charge la bonne qualité selon la largeur d'écran
     const isMobile = window.matchMedia('(max-width: 767px)').matches;
     const wanted = isMobile ? mobile.url : desktop.url;
     // image d'attente au bon format (portrait sur mobile)
-    const poster = isMobile ? (videoMobile?.poster ?? video.poster) : video.poster;
+    const poster = isMobile
+      ? (videoMobile?.poster ?? video.poster)
+      : video.poster;
     if (poster && el.getAttribute('poster') !== poster) el.poster = poster;
     if (el.currentSrc !== wanted) {
       el.src = wanted;
@@ -80,7 +87,9 @@ export function BrandVideo({
         onError={(e) => {
           // fichier refusé ou introuvable : on essaie une autre qualité
           const el = e.currentTarget;
-          const all = [...(videoMobile ?? video).sources, ...video.sources].map((s) => s.url);
+          const all = [...(videoMobile ?? video).sources, ...video.sources].map(
+            (s) => s.url,
+          );
           const next = all.find((u) => !tried.current.has(u));
           tried.current.add(el.currentSrc || el.src);
           if (next) {
@@ -91,14 +100,16 @@ export function BrandVideo({
           }
         }}
       />
-      <button
-        type="button"
-        className={`icon-btn ${controlClassName}`}
-        aria-label={playing ? 'Mettre la vidéo en pause' : 'Lire la vidéo'}
-        onClick={toggle}
-      >
-        <span aria-hidden="true">{playing ? '❚❚' : '▶'}</span>
-      </button>
+      {controls && (
+        <button
+          type="button"
+          className={`icon-btn ${controlClassName}`}
+          aria-label={playing ? 'Mettre la vidéo en pause' : 'Lire la vidéo'}
+          onClick={toggle}
+        >
+          <span aria-hidden="true">{playing ? '❚❚' : '▶'}</span>
+        </button>
+      )}
     </>
   );
 }

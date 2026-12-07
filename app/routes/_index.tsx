@@ -1,4 +1,4 @@
-import {CONTACT} from '~/content/pages';
+import {CONTACT, PHOTOS} from '~/content/pages';
 import {Link, useLoaderData, useRouteLoaderData} from 'react-router';
 import type {RootLoader} from '~/root';
 import type {Route} from './+types/_index';
@@ -139,8 +139,7 @@ export default function Homepage() {
       )}
       <Qualities
         qualities={promises}
-        siteImage={SITE_IMAGES.qualities}
-        image={data.bestSellers[2]?.images.nodes[0] ?? data.bestSellers[0]?.images.nodes[0] ?? storyImage(data)}
+        image={PHOTOS.curls}
         text={data.story ? fieldOf(data.story.fields, 'text')?.value : null}
       />
       <TikTokWall data={data} />
@@ -167,11 +166,11 @@ function Hero({data}: {data: Data}) {
     <section className="hero" aria-label="À la une">
       <div className="hero__media">
         {repoVideo ? (
-          <BrandVideo video={repoVideo.video} videoMobile={repoVideo.videoMobile} className="hero__video" controlClassName="hero__toggle" />
+          <BrandVideo video={repoVideo.video} videoMobile={repoVideo.videoMobile} className="hero__video" controlClassName="hero__toggle" controls={false} />
         ) : repoImage ? (
           <SiteImg image={repoImage} className="hero__video" sizes="100vw" priority />
         ) : hero.video ? (
-          <BrandVideo video={hero.video} videoMobile={hero.videoMobile} className="hero__video" controlClassName="hero__toggle" />
+          <BrandVideo video={hero.video} videoMobile={hero.videoMobile} className="hero__video" controlClassName="hero__toggle" controls={false} />
         ) : poster ? (
           <Image data={poster} alt="" sizes="100vw" loading="eager" fetchPriority="high" className="hero__video" />
         ) : null}
