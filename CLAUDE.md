@@ -18,10 +18,10 @@ Langue du site et des réponses : **français**.
 3. **Le paiement reste le checkout Shopify** (`cart.checkoutUrl`). Ne jamais recréer une page de paiement, ne jamais toucher aux données bancaires.
 4. **Conserver les URL actuelles** (voir §6). Le site est indexé sur Google et suivi dans la Search Console.
 5. **Pas d'avis clients, de notes ou de chiffres inventés.** Les avis viennent de métaobjets remplis par les propriétaires (§5). Ne rien afficher si c'est vide.
-6. Les promesses commerciales (livraison, retours) viennent des métaobjets, **jamais en dur**. La politique actuelle :
-   - livraison **toujours payante** en France (8,80 €), retrait en boutique gratuit ;
+6. Les promesses commerciales (livraison, retours) viennent des métaobjets, **jamais en dur**. La politique actuelle (mise à jour du 7/12/2026) :
+   - livraison **offerte** en France (et dans l'UE, selon la description de la boutique) ; son coût est inclus dans le prix des perruques : **ne jamais communiquer là-dessus** ;
    - **aucun remboursement** : uniquement des **échanges sous 14 jours, selon le motif du retour**.
-   Ne pas reprendre « Livraison offerte dès 50 € » ni « Satisfaite ou remboursée » de l'ancien thème.
+   Ne pas reprendre « Satisfaite ou remboursée » de l'ancien thème.
 7. Avant de dire qu'une tâche est finie : lancer `npm run typecheck` et `npm run build`, et vérifier la page dans le navigateur (desktop **et** mobile 390 px).
 
 ---
@@ -130,7 +130,7 @@ Ajouter pour chaque page : `<title>` et meta description venant du champ SEO Sho
 1. **Fiche produit** : galerie photos et vidéos (swipe sur mobile), sélecteur de variantes, prix, bouton d'ajout au panier fixé en bas sur mobile, onglets Description / Entretien / Livraison et retours, section TikTok, guide des tailles de bonnet, mention « Faite main, sur commande ».
 2. **Collection** : grille 2 colonnes sur mobile et 4 sur desktop, « à partir de » le prix minimum, filtres (type de cheveux, lace, longueur) si disponibles.
 3. **Accueil** : hero vidéo → catégories → best-sellers (8 premières perruques de `perruques`) → notre histoire → avis → promesses.
-4. **Panier** : tiroir latéral + page `/cart` (pas de barre de livraison gratuite : la livraison est toujours payante).
+4. **Panier** : tiroir latéral + page `/cart` (pas de barre « livraison gratuite dès… » : la livraison est offerte sans seuil).
 5. **Pages de contenu** et politiques.
 6. **Recherche**, 404, en-tête et pied de page.
 

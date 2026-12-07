@@ -38,12 +38,11 @@ produits, collections, FAQ, entretien, blog), politiques en français, blog « L
 Toutes les adresses du sitemap actuel (44 sur 45) répondent sur le nouveau site.
 
 Dans Shopify, avant ou juste après la bascule :
-1. **Description de la boutique** (Paramètres → Préférences → titre et méta-description de la
-   page d'accueil) : elle annonce « Livraison offerte en France et dans l'UE », contraire à la
-   politique (livraison payante). C'est elle qui s'affiche dans Google et dans `/llms.txt`.
+1. **Description de la boutique** : « Livraison offerte en France et dans l'UE » est correcte
+   (livraison offerte depuis décembre 2026, coût inclus dans les prix — à ne pas mentionner).
 2. **Search Console** : soumettre `https://alonehair.com/sitemap.xml`, vérifier la couverture
    les jours suivants ; dans « Paramètres de livraison et de retour », déclarer la livraison
-   payante en France et les échanges sous 14 jours (sans remboursement) — ces informations ne
+   offerte en France / UE et les échanges sous 14 jours (sans remboursement) — ces informations ne
    sont volontairement pas codées en dur dans le site.
 3. **Blog** : publier les articles de `docs/blog/` (blog « Infos ») après relecture ; tant que le
    blog est vide, il reste en noindex.
