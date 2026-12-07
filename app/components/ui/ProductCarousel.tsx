@@ -35,13 +35,16 @@ export function ProductCarousel({products, label}: {products: ProductCardData[];
       moved = false;
       startX = e.clientX;
       startLeft = el.scrollLeft;
-      el.classList.add('is-dragging');
     };
     const onMove = (e: PointerEvent) => {
       if (!down) return;
       const dx = e.clientX - startX;
-      if (Math.abs(dx) > 5) moved = true;
-      el.scrollLeft = startLeft - dx;
+      // mode « glisser » seulement après un vrai mouvement : un simple clic ouvre la fiche
+      if (!moved && Math.abs(dx) > 5) {
+        moved = true;
+        el.classList.add('is-dragging');
+      }
+      if (moved) el.scrollLeft = startLeft - dx;
     };
     const onUp = () => {
       down = false;
@@ -55,6 +58,9 @@ export function ProductCarousel({products, label}: {products: ProductCardData[];
         moved = false;
       }
     };
+    // pas de glisser-déposer natif des photos et liens (il avalait le clic)
+    const onDragStart = (e: DragEvent) => e.preventDefault();
+    el.addEventListener('dragstart', onDragStart);
     el.addEventListener('pointerdown', onDown);
     window.addEventListener('pointermove', onMove);
     window.addEventListener('pointerup', onUp);
@@ -62,6 +68,7 @@ export function ProductCarousel({products, label}: {products: ProductCardData[];
     return () => {
       el.removeEventListener('scroll', update);
       window.removeEventListener('resize', update);
+      el.removeEventListener('dragstart', onDragStart);
       el.removeEventListener('pointerdown', onDown);
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerup', onUp);
