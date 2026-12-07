@@ -1331,6 +1331,11 @@ html.is-locked body {
 
 .drawer--full .drawer__head {
   border-bottom: 0;
+  padding-block: var(--space-2);
+}
+
+.drawer--full .drawer__body {
+  padding-top: var(--space-2);
 }
 
 .drawer--full .drawer__title {

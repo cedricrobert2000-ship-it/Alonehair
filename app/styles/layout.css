@@ -261,7 +261,7 @@ main:focus {
 .mm {
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
+  gap: var(--mm-gap);
   min-height: 100%;
 }
 
@@ -273,7 +273,7 @@ main:focus {
 
 .mm__in {
   opacity: 0;
-  transform: translateY(var(--space-6));
+  transform: translateY(var(--space-4));
 }
 
 .drawer.is-open .mm__in {
@@ -290,74 +290,33 @@ main:focus {
 
 .mm__group {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--space-2);
 }
 
 .mm__eyebrow {
   color: var(--color-ink-soft);
 }
 
-.mm .mm__cards {
+/* collections : deux colonnes de liens simples */
+.mm .mm__cols {
   display: grid;
-  grid-auto-columns: var(--mm-card-w);
-  grid-auto-flow: column;
-  gap: var(--space-3);
-  margin-inline: calc(-1 * var(--space-6));
-  padding-inline: var(--space-6);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--space-6);
-  scrollbar-width: none;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 var(--space-4);
 }
 
-.mm__cards::-webkit-scrollbar {
-  display: none;
-}
-
-.mm__cards > li {
-  scroll-snap-align: start;
-}
-
-.mm__card {
-  display: grid;
-  gap: var(--space-2);
+.mm__sub {
+  display: flex;
+  align-items: center;
+  min-height: var(--mm-row-h);
   color: inherit;
+  font-size: var(--text-base);
+  line-height: var(--leading-snug);
   text-decoration: none;
 }
 
-.mm__card-img {
-  display: block;
-  overflow: hidden;
-  border-radius: var(--radius-card);
-  background: var(--color-surface);
-  aspect-ratio: 4 / 5;
-}
-
-.mm__card-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform var(--dur-slow) var(--ease-out);
-}
-
-.mm__card:active .mm__card-img img {
-  transform: scale(1.04);
-}
-
-.mm__card-title {
-  font-size: var(--text-xs);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-eyebrow);
-  text-transform: uppercase;
-}
-
-.mm__card.active .mm__card-title {
+.mm__sub.active {
   text-decoration: underline;
   text-underline-offset: var(--underline-offset);
-}
-
-.mm__all {
-  justify-self: start;
 }
 
 .mm__links {
@@ -372,7 +331,7 @@ main:focus {
   display: flex;
   align-items: baseline;
   gap: var(--space-4);
-  padding-block: var(--space-4);
+  padding-block: var(--mm-link-py);
   color: inherit;
   text-decoration: none;
 }
@@ -386,9 +345,10 @@ main:focus {
 
 .mm__label {
   font-family: var(--font-display);
-  font-size: var(--text-h3);
+  font-size: var(--mm-link-size);
+  font-weight: var(--weight-display);
   letter-spacing: var(--tracking-title);
-  line-height: var(--leading-display);
+  line-height: var(--leading-tight);
   transition: transform var(--dur-fast) var(--ease-out);
 }
 
@@ -401,26 +361,23 @@ main:focus {
   font-style: italic;
 }
 
+/* pied du menu sur une ligne : compte, recherche, réseaux */
 .mm__foot {
-  display: grid;
-  gap: var(--space-6);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
   margin-top: auto;
 }
 
-.mm__actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-3);
+.mm__foot > * {
+  display: inline-flex;
+  align-items: center;
+  line-height: var(--leading-snug);
 }
 
-.mm__social {
-  display: flex;
-  gap: var(--space-6);
-}
-
-.mm__tag {
-  color: var(--color-ink-soft);
-  font-size: var(--text-lg);
+.mm__search {
+  cursor: pointer;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -941,4 +898,14 @@ main:focus {
   background: var(--color-surface);
   font-size: var(--text-sm);
   line-height: var(--leading-body);
+}
+
+/* petits iPhone (SE…) : menu encore plus serré pour tenir sans défiler */
+@media (max-height: 620px) {
+  .mm {
+    --mm-gap: var(--space-4);
+    --mm-row-h: 32px;
+    --mm-link-py: var(--space-1);
+    --mm-link-size: var(--text-lg);
+  }
 }

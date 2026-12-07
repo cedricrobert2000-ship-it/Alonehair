@@ -164,10 +164,10 @@ function DesktopItem({item, domains}: {item: MenuItem; domains: Array<string | n
 
 /** Menu mobile plein écran (dans le tiroir de gauche). */
 /**
- * Menu mobile plein écran :
- * - les collections en vignettes photo qui défilent au doigt ;
- * - les pages en grands liens numérotés qui montent l'un après l'autre ;
- * - en bas : compte, recherche, réseaux et signature de la marque.
+ * Menu mobile plein écran, conçu pour tenir dans l'écran d'un iPhone sans défiler :
+ * - les collections en liens simples sur deux colonnes ;
+ * - les pages en liens numérotés compacts qui montent l'un après l'autre ;
+ * - en bas, sur une ligne : compte, recherche, réseaux.
  * Le menu vient de `main-menu` (Shopify), rien n'est codé en dur.
  */
 export function MobileMenu({
@@ -186,35 +186,21 @@ export function MobileMenu({
 
   return (
     <nav className="mm" aria-label="Menu principal">
-      {groups.map((group) => {
-        const cards = group.items.filter((c) => c.resource && 'image' in c.resource && c.resource.image);
-        const textOnly = group.items.filter((c) => !cards.includes(c));
-        return (
-          <section key={group.id} className="mm__group mm__in" style={{'--i': n++} as React.CSSProperties}>
-            <p className="eyebrow mm__eyebrow">{group.title}</p>
-            <ul className="mm__cards">
-              {cards.map((child) => {
-                const image = child.resource && 'image' in child.resource ? child.resource.image : null;
-                return (
-                  <li key={child.id}>
-                    <NavLink to={toPath(child.url, domains)} onClick={close} className="mm__card" prefetch="intent">
-                      <span className="mm__card-img">
-                        {image && <Image data={{...image, altText: ''}} alt="" sizes="36vw" aspectRatio="4/5" loading="eager" />}
-                      </span>
-                      <span className="mm__card-title">{child.title}</span>
-                    </NavLink>
-                  </li>
-                );
-              })}
-            </ul>
-            {textOnly.map((child) => (
-              <NavLink key={child.id} to={toPath(child.url, domains)} onClick={close} className="link mm__all">
-                {child.title}
-              </NavLink>
+      {groups.map((group) => (
+        <section key={group.id} className="mm__group mm__in" style={{'--i': n++} as React.CSSProperties}>
+          <p className="eyebrow mm__eyebrow">{group.title}</p>
+          {/* liens simples sur deux colonnes : le menu tient dans l'écran d'un iPhone */}
+          <ul className="mm__cols">
+            {group.items.map((child) => (
+              <li key={child.id}>
+                <NavLink to={toPath(child.url, domains)} onClick={close} className="mm__sub" prefetch="intent">
+                  {child.title}
+                </NavLink>
+              </li>
             ))}
-          </section>
-        );
-      })}
+          </ul>
+        </section>
+      ))}
 
       <ul className="mm__links">
         {links.map((item) => {
@@ -239,25 +225,18 @@ export function MobileMenu({
       </ul>
 
       <div className="mm__foot mm__in" style={{'--i': n++} as React.CSSProperties}>
-        <div className="mm__actions">
-          <NavLink to="/account" onClick={close} className="btn btn--secondary">
-            <span className="btn__label">Mon compte</span>
-          </NavLink>
-          <button type="button" className="btn btn--secondary" onClick={() => open('search')}>
-            <span className="btn__label">Rechercher</span>
-          </button>
-        </div>
-        <ul className="mm__social">
-          {SOCIALS.map((s) => (
-            <li key={s.href}>
-              <a className="link" href={s.href} target="_blank" rel="noopener noreferrer">
-                {s.label}
-                <span className="sr-only"> (nouvel onglet)</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p className="mm__tag accent">Designed to be rare</p>
+        <NavLink to="/account" onClick={close} className="link">
+          Mon compte
+        </NavLink>
+        <button type="button" className="link mm__search" onClick={() => open('search')}>
+          Rechercher
+        </button>
+        {SOCIALS.map((s) => (
+          <a key={s.href} className="link" href={s.href} target="_blank" rel="noopener noreferrer">
+            {s.label}
+            <span className="sr-only"> (nouvel onglet)</span>
+          </a>
+        ))}
       </div>
     </nav>
   );
