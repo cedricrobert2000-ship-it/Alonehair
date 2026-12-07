@@ -164,11 +164,11 @@ function DesktopItem({item, domains}: {item: MenuItem; domains: Array<string | n
 
 /** Menu mobile plein écran (dans le tiroir de gauche). */
 /**
- * Menu mobile plein écran :
- * - les collections en vignettes photo qui défilent au doigt ;
- * - les pages en grands liens numérotés qui montent l'un après l'autre ;
- * - en bas : compte, recherche, réseaux et signature de la marque.
- * Le menu vient de `main-menu` (Shopify), rien n'est codé en dur.
+ * Menu mobile plein écran, en deux étapes pour rester lisible :
+ * 1. les pages du menu Shopify, dans leur ordre, dont « Nos collections › » ;
+ * 2. un appui sur « Nos collections » fait glisser le panneau des collections,
+ *    avec un bouton « Retour ».
+ * Le tout tient dans l'écran d'un iPhone sans défiler.
  */
 export function MobileMenu({
   menu,
@@ -177,87 +177,117 @@ export function MobileMenu({
   menu: HeaderQuery['menu'];
   domains: Array<string | null | undefined>;
 }) {
-  const {close, open} = useAside();
+  const {close, open, type} = useAside();
+  // sous-menu ouvert (identifiant de l'entrée « Nos collections »), ou aucun
+  const [subId, setSubId] = useState<string | null>(null);
+  const backRef = useRef<HTMLButtonElement>(null);
+  const subTriggerRef = useRef<HTMLButtonElement>(null);
+  const mainRef = useRef<HTMLDivElement>(null);
+  const subRef = useRef<HTMLDivElement>(null);
+
+  // panneau caché : ni focus ni lecteur d'écran (inert posé en JS, React 18 ne le connaît pas)
+  useEffect(() => {
+    mainRef.current?.toggleAttribute('inert', Boolean(subId));
+    subRef.current?.toggleAttribute('inert', !subId);
+  }, [subId]);
+
+  // à la fermeture du menu, on revient à la première étape
+  useEffect(() => {
+    if (type !== 'mobile') setSubId(null);
+  }, [type]);
+
   if (!menu) return null;
 
-  const groups = menu.items.filter((i) => i.items?.length);
-  const links = [{id: 'accueil', title: 'Accueil', url: '/'}, ...menu.items.filter((i) => !i.items?.length)];
-  let n = 0;
+  const items = [{id: 'accueil', title: 'Accueil', url: '/', items: []}, ...menu.items];
+  const sub = items.find((i) => i.id === subId);
+
+  const showSub = (id: string) => {
+    setSubId(id);
+    requestAnimationFrame(() => backRef.current?.focus({preventScroll: true}));
+  };
+  const hideSub = () => {
+    setSubId(null);
+    requestAnimationFrame(() => subTriggerRef.current?.focus({preventScroll: true}));
+  };
 
   return (
-    <nav className="mm" aria-label="Menu principal">
-      {groups.map((group) => {
-        const cards = group.items.filter((c) => c.resource && 'image' in c.resource && c.resource.image);
-        const textOnly = group.items.filter((c) => !cards.includes(c));
-        return (
-          <section key={group.id} className="mm__group mm__in" style={{'--i': n++} as React.CSSProperties}>
-            <p className="eyebrow mm__eyebrow">{group.title}</p>
-            <ul className="mm__cards">
-              {cards.map((child) => {
-                const image = child.resource && 'image' in child.resource ? child.resource.image : null;
-                return (
-                  <li key={child.id}>
-                    <NavLink to={toPath(child.url, domains)} onClick={close} className="mm__card" prefetch="intent">
-                      <span className="mm__card-img">
-                        {image && <Image data={{...image, altText: ''}} alt="" sizes="36vw" aspectRatio="4/5" loading="eager" />}
-                      </span>
-                      <span className="mm__card-title">{child.title}</span>
-                    </NavLink>
-                  </li>
-                );
-              })}
-            </ul>
-            {textOnly.map((child) => (
-              <NavLink key={child.id} to={toPath(child.url, domains)} onClick={close} className="link mm__all">
-                {child.title}
-              </NavLink>
+    <nav className={`mm${sub ? ' is-sub' : ''}`} aria-label="Menu principal">
+      <div className="mm__track">
+        {/* Étape 1 : les pages */}
+        <div ref={mainRef} className="mm__panel" aria-hidden={sub ? true : undefined}>
+          <ul className="mm__links">
+            {items.map((item, i) => (
+              <li key={item.id} className="mm__in" style={{'--i': i} as React.CSSProperties}>
+                {item.items?.length ? (
+                  <button
+                    type="button"
+                    ref={subTriggerRef}
+                    className="mm__link"
+                    aria-expanded={subId === item.id}
+                    onClick={() => showSub(item.id)}
+                  >
+                    <span className="mm__num" aria-hidden="true">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span className="mm__label">{item.title}</span>
+                    <span className="mm__chev" aria-hidden="true">
+                      ›
+                    </span>
+                  </button>
+                ) : (
+                  <NavLink
+                    to={item.url === '/' ? '/' : toPath(item.url, domains)}
+                    end={item.url === '/'}
+                    onClick={close}
+                    className="mm__link"
+                    prefetch="intent"
+                  >
+                    <span className="mm__num" aria-hidden="true">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <span className="mm__label">{item.title}</span>
+                  </NavLink>
+                )}
+              </li>
             ))}
-          </section>
-        );
-      })}
+          </ul>
 
-      <ul className="mm__links">
-        {links.map((item) => {
-          const i = n++;
-          return (
-            <li key={item.id} className="mm__in" style={{'--i': i} as React.CSSProperties}>
-              <NavLink
-                to={item.url === '/' ? '/' : toPath(item.url, domains)}
-                end={item.url === '/'}
-                onClick={close}
-                className="mm__link"
-                prefetch="intent"
-              >
-                <span className="mm__num" aria-hidden="true">
-                  {String(i).padStart(2, '0')}
-                </span>
-                <span className="mm__label">{item.title}</span>
-              </NavLink>
-            </li>
-          );
-        })}
-      </ul>
-
-      <div className="mm__foot mm__in" style={{'--i': n++} as React.CSSProperties}>
-        <div className="mm__actions">
-          <NavLink to="/account" onClick={close} className="btn btn--secondary">
-            <span className="btn__label">Mon compte</span>
-          </NavLink>
-          <button type="button" className="btn btn--secondary" onClick={() => open('search')}>
-            <span className="btn__label">Rechercher</span>
-          </button>
-        </div>
-        <ul className="mm__social">
-          {SOCIALS.map((s) => (
-            <li key={s.href}>
-              <a className="link" href={s.href} target="_blank" rel="noopener noreferrer">
+          <div className="mm__foot mm__in" style={{'--i': items.length} as React.CSSProperties}>
+            <NavLink to="/account" onClick={close} className="link">
+              Mon compte
+            </NavLink>
+            <button type="button" className="link mm__search" onClick={() => open('search')}>
+              Rechercher
+            </button>
+            {SOCIALS.map((s) => (
+              <a key={s.href} className="link" href={s.href} target="_blank" rel="noopener noreferrer">
                 {s.label}
                 <span className="sr-only"> (nouvel onglet)</span>
               </a>
-            </li>
-          ))}
-        </ul>
-        <p className="mm__tag accent">Designed to be rare</p>
+            ))}
+          </div>
+        </div>
+
+        {/* Étape 2 : les collections */}
+        <div ref={subRef} className="mm__panel mm__panel--sub" aria-hidden={sub ? undefined : true}>
+          {sub && (
+            <>
+              <button type="button" ref={backRef} className="link mm__back" onClick={hideSub}>
+                <span aria-hidden="true">‹</span> Retour
+              </button>
+              <p className="mm__subtitle">{sub.title}</p>
+              <ul className="mm__links">
+                {sub.items.map((child) => (
+                  <li key={child.id}>
+                    <NavLink to={toPath(child.url, domains)} onClick={close} className="mm__link" prefetch="intent">
+                      <span className="mm__label">{child.title}</span>
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
       </div>
     </nav>
   );

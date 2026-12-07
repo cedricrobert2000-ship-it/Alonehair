@@ -27,7 +27,7 @@ import {AddToCart} from '~/components/product/AddToCart';
 import {formatMoney, formatPriceRange} from '~/lib/format';
 import {findShade, sectionByTitle, splitDescription, tiktokId} from '~/lib/product';
 import {breadcrumbLd, policyTitle, seoMeta, stripHtml, SITE_ORIGIN} from '~/lib/seo';
-import {ENTRETIEN, MAKING_DELAY, SPLIT_PAYMENT} from '~/content/pages';
+import {ENTRETIEN, MAKING_DELAY, SPLIT_PAYMENT, SPLIT_PAYMENT_HOW} from '~/content/pages';
 import {Reviews} from '~/components/home/Reviews';
 
 /** Produit non listé ajouté au panier quand la cliente coche « Layers ». */
@@ -178,6 +178,11 @@ export default function Product() {
 
   const available = Boolean(selectedVariant?.availableForSale);
   const price = selectedVariant?.price;
+  // montant d'une échéance (paiement en 4 fois PayPal), calculé depuis le prix Shopify
+  const splitBase = complete ? price : product.priceRange.minVariantPrice;
+  const splitAmount = splitBase?.amount
+    ? formatMoney({amount: (Number(splitBase.amount) / 4).toFixed(2), currencyCode: splitBase.currencyCode})
+    : '';
   const compareAt =
     selectedVariant?.compareAtPrice && Number(selectedVariant.compareAtPrice.amount) > Number(price?.amount)
       ? selectedVariant.compareAtPrice
@@ -268,7 +273,16 @@ export default function Product() {
               )}
             </p>
             <p className="pdp__split">
-              <span className="pdp__split-badge">PayPal</span> {SPLIT_PAYMENT}
+              <span className="pdp__split-badge">PayPal</span>
+              <span>
+                {SPLIT_PAYMENT}
+                {splitAmount && (
+                  <>
+                    {' '}
+                    : <strong>{complete ? '' : 'dès '}4 × {splitAmount}</strong>
+                  </>
+                )}
+              </span>
             </p>
           </div>
 
@@ -303,6 +317,7 @@ export default function Product() {
             />
             <ul className="pdp__assurance">
               <li>Fabriquée sur commande, expédiée sous {MAKING_DELAY}</li>
+              <li>{SPLIT_PAYMENT} : {SPLIT_PAYMENT_HOW.charAt(0).toLowerCase() + SPLIT_PAYMENT_HOW.slice(1)}</li>
               {promiseList(promises)
                 .filter((p) => !/main/i.test(p.title!))
                 .slice(0, 2)

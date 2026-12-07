@@ -202,7 +202,10 @@
 
   /* Tiroirs */
   --drawer-w: 440px;
-  --mm-card-w: 36vw; /* vignettes collections du menu mobile */
+  --mm-gap: var(--space-5); /* menu mobile compact : tient dans l'écran d'un iPhone */
+  --mm-row-h: 36px;
+  --mm-link-py: var(--space-2);
+  --mm-link-size: var(--text-h4);
   --mm-delay: 250ms; /* les liens montent après le rideau */
   --mm-stagger: 60ms;
 
