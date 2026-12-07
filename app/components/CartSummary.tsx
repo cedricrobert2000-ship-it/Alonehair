@@ -4,7 +4,7 @@ import {CartForm, type OptimisticCart} from '@shopify/hydrogen';
 import {useId} from 'react';
 import {useRouteLoaderData} from 'react-router';
 import type {RootLoader} from '~/root';
-import {SPLIT_PAYMENT} from '~/content/pages';
+import {SPLIT_PAYMENT, SPLIT_PAYMENT_HOW} from '~/content/pages';
 import {formatMoney} from '~/lib/format';
 
 type CartSummaryProps = {
@@ -25,7 +25,7 @@ export function CartSummary({cart, layout}: CartSummaryProps) {
   const promiseTitles = (root?.header?.promises?.nodes ?? [])
     .map((n) => n.fields.find((f) => f.key === 'title')?.value)
     .filter((t): t is string => Boolean(t) && /livr|échang|echang/i.test(t!));
-  const reassurance = [...promiseTitles.slice(0, 2), SPLIT_PAYMENT].join(' · ');
+  const reassurance = promiseTitles.slice(0, 2).join(' · ');
 
   return (
     <div className={`cart-summary cart-summary--${layout}`}>
@@ -58,8 +58,13 @@ export function CartSummary({cart, layout}: CartSummaryProps) {
           <dd>{formatMoney(cart?.cost?.subtotalAmount)}</dd>
         </div>
       </dl>
-      <p className="text-soft text-sm cart-summary__reassure">{reassurance}</p>
+      {reassurance && <p className="text-soft text-sm cart-summary__reassure">{reassurance}</p>}
 
+      {cart?.checkoutUrl && (
+        <p className="cart-summary__split">
+          <strong>{SPLIT_PAYMENT}</strong> — {SPLIT_PAYMENT_HOW}
+        </p>
+      )}
       {cart?.checkoutUrl && (
         <a
           className="btn btn--block"

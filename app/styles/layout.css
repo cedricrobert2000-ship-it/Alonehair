@@ -934,3 +934,11 @@ main:focus {
     flex-direction: column;
   }
 }
+
+.cart-summary__split {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+}

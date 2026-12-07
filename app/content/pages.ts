@@ -25,8 +25,9 @@ export const PHOTOS = {
 
 /** Délai annoncé (fabrication + livraison), repris de la FAQ et de la fiche produit. */
 export const MAKING_DELAY = '2 à 4 semaines';
-/** Paiement fractionné proposé au paiement Shopify (Klarna, PayPal). */
-export const SPLIT_PAYMENT = 'Paiement en 3 ou 4 fois avec Klarna ou PayPal';
+/** Paiement fractionné : PayPal, comme sur l'ancien site (choisi à l'étape du paiement). */
+export const SPLIT_PAYMENT = 'Payez en 4 fois avec PayPal';
+export const SPLIT_PAYMENT_HOW = 'Au moment du paiement, choisissez PayPal puis « Payer en 4 fois ».';
 
 export const ENTRETIEN = {
   title: 'Entretien',
@@ -105,6 +106,12 @@ export const FAQ = {
           answer: [
             'Nos cheveux sont récoltés uniquement après commande, afin de vous garantir une durée de vie optimale. Ce processus demande un peu de temps, que nous estimons nécessaire pour vous offrir la meilleure qualité possible.',
             `Les délais de livraison sont généralement de ${MAKING_DELAY} après validation de votre commande. Vous recevrez un email de confirmation avec un numéro de suivi dès l’expédition.`,
+          ],
+        },
+        {
+          question: 'Puis-je payer en plusieurs fois ?',
+          answer: [
+            `Oui, en 4 fois avec PayPal. Ajoutez votre perruque au panier, cliquez sur « Paiement sécurisé », puis choisissez PayPal et l’option « Payer en 4 fois ».`,
           ],
         },
         {

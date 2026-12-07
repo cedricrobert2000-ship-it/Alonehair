@@ -6,7 +6,7 @@
 |---|---|
 | Pixels Meta et TikTok | Composant `MarketingPixels` : chargés seulement après accord « marketing » dans la bannière cookies ; événements PageView, ViewContent, AddToCart, InitiateCheckout. Il manque les identifiants (voir plus bas). |
 | Délai sur la fiche | « Fabriquée sur commande, expédiée sous 2 à 4 semaines » sous le bouton (`MAKING_DELAY`, `app/content/pages.ts`). |
-| Paiement en plusieurs fois | « Paiement en 3 ou 4 fois avec Klarna ou PayPal » sous le prix et dans le panier (`SPLIT_PAYMENT`). |
+| Paiement en plusieurs fois | « Payez en 4 fois avec PayPal » sous le prix ; dans le panier, rappel « choisissez PayPal puis « Payer en 4 fois » » ; question ajoutée à la FAQ (`SPLIT_PAYMENT`, `SPLIT_PAYMENT_HOW`). Le bouton PayPal de l'ancien thème n'existe pas en Hydrogen : PayPal se choisit sur la page de paiement Shopify. |
 | Avis | Bloc d'avis sur la fiche produit et l'accueil, alimenté par les métaobjets `home_review` ; masqué tant qu'il n'y a aucun avis. |
 | Lien « Refund Policy » | Affiché « Politique de retour et d'échange » partout. |
 | Vide sous la galerie | Galerie fixe pendant le défilement (ordinateur). |

@@ -267,7 +267,9 @@ export default function Product() {
                 <span>{formatPriceRange(product.priceRange)}</span>
               )}
             </p>
-            <p className="pdp__split">{SPLIT_PAYMENT}</p>
+            <p className="pdp__split">
+              <span className="pdp__split-badge">PayPal</span> {SPLIT_PAYMENT}
+            </p>
           </div>
 
           <VariantOptions options={productOptions} chosen={chosen} missing={missing} onChoose={choose} />
