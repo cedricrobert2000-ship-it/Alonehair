@@ -1,3 +1,4 @@
+import {NewsletterForm} from '~/components/NewsletterForm';
 import {policyTitle} from '~/lib/seo';
 import {Suspense} from 'react';
 import {Await, Link} from 'react-router';
@@ -31,6 +32,7 @@ export function Footer({footer: footerPromise, header, publicStoreDomain}: Foote
   return (
     <DarkPanel as="footer" className="site-footer">
       <div className="container">
+        <NewsletterForm />
         <div className="site-footer__cols">
           <div className="site-footer__col site-footer__brand">
             <p className="site-footer__title">Alone Hair</p>

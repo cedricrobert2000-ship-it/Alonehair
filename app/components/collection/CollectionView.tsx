@@ -43,6 +43,12 @@ export function CollectionView({
   const navigation = useNavigation();
   const loading = navigation.state === 'loading';
   const empty = products.nodes.length === 0;
+  // Nombre exact : somme du filtre « Disponibilité » (en stock + épuisés), qui tient
+  // compte des filtres actifs ; sinon, les produits chargés.
+  const availability = (products.filters ?? []).find((f) => /availability/i.test(f.id));
+  const total = availability
+    ? availability.values.reduce((n, v) => n + v.count, 0)
+    : products.nodes.length;
 
   const controls = (idPrefix: string) => (
     <FiltersForm filters={filters} activeFilters={activeFilters} sort={sort} idPrefix={idPrefix} />
@@ -50,7 +56,7 @@ export function CollectionView({
 
   return (
     <div className="plp">
-      <PageVideoHero />
+      <PageVideoHero compact cta={null} />
       <header className="plp__head container container--wide" data-reveal>
         <p className="eyebrow">{eyebrow}</p>
         <h1 className="display plp__title">{title}</h1>
@@ -65,7 +71,7 @@ export function CollectionView({
         <div className={`plp__results${loading ? ' is-loading' : ''}`}>
           <div className="plp__bar">
             <p className="text-soft text-sm" aria-live="polite">
-              {empty ? 'Aucun produit' : `${products.nodes.length}${products.pageInfo?.hasNextPage ? '+' : ''} produit${products.nodes.length > 1 ? 's' : ''}`}
+              {empty ? 'Aucun produit' : `${total} produit${total > 1 ? 's' : ''}`}
             </p>
             <button
               type="button"

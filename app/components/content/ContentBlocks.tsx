@@ -33,7 +33,7 @@ export function PageIntro({
             {[...images, ...images].map((im, i) => (
               // eslint-disable-next-line react/no-array-index-key
               <div key={`${im.url}-${i}`} className="page-intro__img">
-                <Image data={im} alt="" aspectRatio="4/5" sizes="(min-width: 1024px) 18vw, 45vw" loading={i < 4 ? 'eager' : 'lazy'} />
+                <Image data={{...im, altText: ''}} alt="" aspectRatio="4/5" sizes="(min-width: 1024px) 18vw, 45vw" loading={i < 4 ? 'eager' : 'lazy'} />
               </div>
             ))}
           </div>

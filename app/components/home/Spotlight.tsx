@@ -35,7 +35,7 @@ export function Spotlight({product}: {product: SpotlightProduct | null | undefin
       <div className="spotlight__inner container container--wide">
         <Link to={url} className="spotlight__main" prefetch="intent" tabIndex={-1} aria-hidden="true" data-reveal>
           <div className="spotlight__parallax" data-parallax="0.06">
-            <Image data={main} alt="" sizes="(min-width: 1024px) 55vw, 100vw" loading="lazy" />
+            <Image data={{...main, altText: ''}} alt="" sizes="(min-width: 1024px) 55vw, 100vw" loading="lazy" />
           </div>
         </Link>
 
@@ -70,7 +70,7 @@ export function Spotlight({product}: {product: SpotlightProduct | null | undefin
             <div className="spotlight__thumbs" data-reveal-group>
               {rest.slice(0, 2).map((im) => (
                 <Link key={im.url} to={url} prefetch="intent" tabIndex={-1} aria-hidden="true" className="spotlight__thumb">
-                  <Image data={im} alt="" aspectRatio="3/4" sizes="(min-width: 1024px) 14vw, 40vw" loading="lazy" />
+                  <Image data={{...im, altText: ''}} alt="" aspectRatio="3/4" sizes="(min-width: 1024px) 14vw, 40vw" loading="lazy" />
                 </Link>
               ))}
             </div>

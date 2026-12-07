@@ -234,6 +234,15 @@ export const HEADER_QUERY = `#graphql
     menu(handle: $headerMenuHandle) {
       ...Menu
     }
+    # engagements (livraison, échanges…) : réassurance du panier
+    promises: metaobjects(type: "home_promise", first: 6) {
+      nodes {
+        fields {
+          key
+          value
+        }
+      }
+    }
   }
   ${MENU_FRAGMENT}
 ` as const;

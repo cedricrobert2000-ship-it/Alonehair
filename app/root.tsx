@@ -1,4 +1,5 @@
 import {Analytics, getShopAnalytics, useNonce} from '@shopify/hydrogen';
+import {MarketingPixels} from '~/components/MarketingPixels';
 import {
   Outlet,
   useRouteError,
@@ -87,6 +88,11 @@ export async function loader(args: Route.LoaderArgs) {
     ...deferredData,
     ...criticalData,
     publicStoreDomain: env.PUBLIC_STORE_DOMAIN,
+    // pixels publicitaires (variables Oxygen) ; vides = désactivés
+    pixels: {
+      meta: (env as unknown as Record<string, string | undefined>).PUBLIC_META_PIXEL_ID || undefined,
+      tiktok: (env as unknown as Record<string, string | undefined>).PUBLIC_TIKTOK_PIXEL_ID || undefined,
+    },
     shop: getShopAnalytics({
       storefront,
       publicStorefrontId: env.PUBLIC_STOREFRONT_ID,
@@ -213,9 +219,20 @@ export default function App() {
       </PageLayout>
       <RevealObserver />
       <SmoothScroll />
+      <MarketingPixels metaPixelId={data.pixels.meta} tiktokPixelId={data.pixels.tiktok} />
     </Analytics.Provider>
   );
 }
+
+/** Titre des pages d'erreur (404…) : jamais indexées. */
+export const meta: Route.MetaFunction = ({error}) => {
+  if (!error) return [];
+  const notFound = isRouteErrorResponse(error) && error.status === 404;
+  return [
+    {title: notFound ? 'Page introuvable | Alone Hair' : 'Un souci technique | Alone Hair'},
+    {name: 'robots', content: 'noindex'},
+  ];
+};
 
 export function ErrorBoundary() {
   const error = useRouteError();

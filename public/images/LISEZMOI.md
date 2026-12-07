@@ -32,8 +32,8 @@ La vidéo du hero est dans `public/videos/accueil/` et passe avant l'image :
 
 | Fichier | Rôle |
 |---|---|
-| `hero.mp4` | ordinateur : 1080×1920 (≈ 5 Mo) ; la vidéo remplit l'écran, cadrage réglé par `--hero-focus` |
-| `hero-mobile.mp4` | mobile : 720×1280 (≈ 4 Mo) |
+| `hero.mp4` | ordinateur : 900×1600 (≈ 2,7 Mo) ; la vidéo remplit l'écran, cadrage réglé par `--hero-focus` |
+| `hero-mobile.mp4` | mobile : 540×960 (≈ 1,5 Mo) |
 | `hero-poster.webp` / `hero-poster-mobile.webp` | images affichées pendant le chargement |
 
 Le hero prend toute la hauteur de l'écran ; la vidéo le remplit (recadrée si besoin).
@@ -49,11 +49,11 @@ TM="zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=habl
 ```
 
 ```bash
-ffmpeg -i source.MOV -an -vf "$TM,scale=720:1280" -c:v libx264 -preset slow -crf 26 -color_primaries bt709 -color_trc bt709 -colorspace bt709 -movflags +faststart hero-mobile.mp4
+ffmpeg -i source.MOV -an -vf "$TM,scale=540:960" -c:v libx264 -preset slow -crf 30 -maxrate 900k -bufsize 1800k -color_primaries bt709 -color_trc bt709 -colorspace bt709 -movflags +faststart hero-mobile.mp4
 ```
 
 ```bash
-ffmpeg -i source.MOV -an -vf "$TM" -c:v libx264 -preset slow -crf 29 -color_primaries bt709 -color_trc bt709 -colorspace bt709 -movflags +faststart hero.mp4
+ffmpeg -i source.MOV -an -vf "$TM,scale=900:1600" -c:v libx264 -preset slow -crf 30 -maxrate 1600k -bufsize 3200k -color_primaries bt709 -color_trc bt709 -colorspace bt709 -movflags +faststart hero.mp4
 ```
 
 ```bash
@@ -69,6 +69,8 @@ ffmpeg -i hero-mobile.mp4 -frames:v 1 -c:v libwebp -quality 80 hero-poster-mobil
 
 Comme sur le site actuel, les pages collection (`/collections`, `/collections/…`) et Contact
 commencent par un hero vidéo « ALONE HAIR / Designed to be rare / Découvrir nos produits ».
-Fichiers dans `public/videos/pages/` : `marque.mp4` (ordinateur, 1440 px), `marque-mobile.mp4`
-(mobile, 540×960) et leurs images d'attente. Pour le retirer : `heroPages: null` dans
+Fichiers dans `public/videos/pages/` : `marque.mp4` (ordinateur, 1280 px, 20 s, ≈ 2,2 Mo), `marque-mobile.mp4`
+(mobile, 480×854, ≈ 1,2 Mo) et leurs images d'attente. Pour le retirer : `heroPages: null` dans
 `SITE_VIDEOS` (`app/lib/site-images.ts`).
+
+Objectif de poids (audit du 7/12/2026) : environ 1 à 1,5 Mo par vidéo mobile, pour un affichage rapide depuis une publicité.

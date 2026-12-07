@@ -148,7 +148,7 @@ function DesktopItem({item, domains}: {item: MenuItem; domains: Array<string | n
               const image = child.resource && 'image' in child.resource ? child.resource.image : null;
               return (
                 <Link key={child.id} className="catcard catcard--sm" to={toPath(child.url, domains)} prefetch="intent">
-                  {image && <Image data={image} alt="" sizes="20vw" aspectRatio="4/5" loading="lazy" />}
+                  {image && <Image data={{...image, altText: ''}} alt="" sizes="20vw" aspectRatio="4/5" loading="lazy" />}
                   <span className="catcard__label">
                     <span className="catcard__title">{child.title}</span>
                   </span>
@@ -199,7 +199,7 @@ export function MobileMenu({
                   <li key={child.id}>
                     <NavLink to={toPath(child.url, domains)} onClick={close} className="mm__card" prefetch="intent">
                       <span className="mm__card-img">
-                        {image && <Image data={image} alt="" sizes="36vw" aspectRatio="4/5" loading="eager" />}
+                        {image && <Image data={{...image, altText: ''}} alt="" sizes="36vw" aspectRatio="4/5" loading="eager" />}
                       </span>
                       <span className="mm__card-title">{child.title}</span>
                     </NavLink>

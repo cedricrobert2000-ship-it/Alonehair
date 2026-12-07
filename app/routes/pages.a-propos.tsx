@@ -111,7 +111,7 @@ export default function About() {
         {collage.map((im, i) => (
           <div key={im.url} className={`about-collage__item about-collage__item--${i + 1}`} data-reveal>
             <div data-parallax={i === 0 ? '0.04' : '0.06'} className="about-parallax">
-              <Image data={im} alt="" sizes="(min-width: 1024px) 45vw, 100vw" loading="lazy" />
+              <Image data={{...im, altText: ''}} alt="" sizes="(min-width: 1024px) 45vw, 100vw" loading="lazy" />
             </div>
           </div>
         ))}

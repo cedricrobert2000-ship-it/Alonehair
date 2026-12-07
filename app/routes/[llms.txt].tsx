@@ -20,7 +20,7 @@ export async function loader({request, context}: Route.LoaderArgs) {
     '',
     '## Collections',
   );
-  for (const c of collections.nodes) {
+  for (const c of collections.nodes.filter((x) => x.handle !== 'nos-wigs')) {
     const desc = c.description ? ` : ${stripHtml(c.description).slice(0, 220)}` : '';
     lines.push(`- [${c.title}](${SITE_ORIGIN}/collections/${c.handle})${desc}`);
   }
