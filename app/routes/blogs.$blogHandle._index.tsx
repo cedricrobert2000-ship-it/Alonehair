@@ -104,7 +104,7 @@ function ArticleCard({article, loading}: {article: ArticleItemFragment; loading?
           <Image
             alt=""
             aspectRatio="4/3"
-            data={article.image}
+            data={{...article.image, altText: ''}}
             loading={loading}
             sizes="(min-width: 1024px) 33vw, (min-width: 600px) 50vw, 100vw"
           />

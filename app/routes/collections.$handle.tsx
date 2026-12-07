@@ -48,6 +48,8 @@ export async function loader({context, params, request}: Route.LoaderArgs) {
   if (!handle) throw redirect('/collections');
 
   const paginationVariables = getPaginationVariables(request, {pageBy: 12});
+  // ancienne collection qui doublonne « Perruques » : redirection permanente (SEO)
+  if (handle === 'nos-wigs') throw redirect('/collections/perruques', 301);
   const {filters, sort, activeFilters} = parseCollectionParams(request);
 
   const {collection} = await storefront.query(COLLECTION_QUERY, {

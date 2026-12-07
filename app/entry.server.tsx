@@ -35,7 +35,33 @@ export default async function handleRequest(
       ...(context.env.PUBLIC_STORE_DOMAIN?.startsWith('http') ? [] : [`https://${context.env.PUBLIC_STORE_DOMAIN}`]),
     ],
     // Lecteur TikTok de la fiche produit (chargé seulement au clic)
-    frameSrc: ["'self'", 'https://www.tiktok.com'],
+    frameSrc: ["'self'", 'https://www.tiktok.com', 'https://www.facebook.com'],
+    // Pixels Meta et TikTok (chargés seulement après consentement marketing)
+    scriptSrc: [
+      "'self'",
+      'https://cdn.shopify.com',
+      'https://shopify.com',
+      'https://connect.facebook.net',
+      'https://analytics.tiktok.com',
+    ],
+    connectSrc: [
+      "'self'",
+      'https://monorail-edge.shopifysvc.com',
+      'https://*.facebook.com',
+      'https://connect.facebook.net',
+      'https://analytics.tiktok.com',
+      'https://*.tiktok.com',
+      'https://*.tiktokw.us',
+    ],
+    imgSrc: [
+      "'self'",
+      'data:',
+      'https://cdn.shopify.com',
+      'https://shopify.com',
+      'https://*.facebook.com',
+      'https://analytics.tiktok.com',
+      'https://*.tiktok.com',
+    ],
   });
 
   const body = await renderToReadableStream(

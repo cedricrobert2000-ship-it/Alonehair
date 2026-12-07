@@ -26,8 +26,9 @@ import {ProductGallery, type GalleryMedia} from '~/components/product/ProductGal
 import {AddToCart} from '~/components/product/AddToCart';
 import {formatMoney, formatPriceRange} from '~/lib/format';
 import {findShade, sectionByTitle, splitDescription, tiktokId} from '~/lib/product';
-import {breadcrumbLd, seoMeta, stripHtml, SITE_ORIGIN} from '~/lib/seo';
-import {ENTRETIEN} from '~/content/pages';
+import {breadcrumbLd, policyTitle, seoMeta, stripHtml, SITE_ORIGIN} from '~/lib/seo';
+import {ENTRETIEN, MAKING_DELAY, SPLIT_PAYMENT} from '~/content/pages';
+import {Reviews} from '~/components/home/Reviews';
 
 /** Produit non listé ajouté au panier quand la cliente coche « Layers ». */
 const LAYERS_HANDLE = 'option-layers';
@@ -88,7 +89,7 @@ async function loadCriticalData({context, params, request}: Route.LoaderArgs) {
   const {storefront} = context;
   if (!handle) throw new Error('Expected product handle to be defined');
 
-  const {product, layers, entretien, promises, shop} = await storefront.query(PRODUCT_QUERY, {
+  const {product, layers, entretien, promises, reviews, shop} = await storefront.query(PRODUCT_QUERY, {
     variables: {handle, layersHandle: LAYERS_HANDLE, selectedOptions: getSelectedProductOptions(request)},
   });
   if (!product?.id) throw new Response(null, {status: 404});
@@ -109,6 +110,7 @@ async function loadCriticalData({context, params, request}: Route.LoaderArgs) {
     layers: layers?.variants.nodes[0] ?? null,
     entretienHtml: entretien?.body ?? '',
     promises: promises?.nodes ?? [],
+    reviews: reviews?.nodes ?? [],
     shop,
     crumbs,
     origin,
@@ -126,7 +128,7 @@ function loadDeferredData({context, params}: Route.LoaderArgs) {
 }
 
 export default function Product() {
-  const {product, layers, entretienHtml, promises, shop, crumbs, recommended, preselected} = useLoaderData<typeof loader>();
+  const {product, layers, entretienHtml, promises, reviews, shop, crumbs, recommended, preselected} = useLoaderData<typeof loader>();
 
   const selectedVariant = useOptimisticVariant(
     product.selectedOrFirstAvailableVariant,
@@ -265,6 +267,9 @@ export default function Product() {
                 <span>{formatPriceRange(product.priceRange)}</span>
               )}
             </p>
+            <p className="pdp__split">
+              <span className="pdp__split-badge">PayPal</span> {SPLIT_PAYMENT}
+            </p>
           </div>
 
           <VariantOptions options={productOptions} chosen={chosen} missing={missing} onChoose={choose} />
@@ -297,7 +302,7 @@ export default function Product() {
               analytics={analytics}
             />
             <ul className="pdp__assurance">
-              <li>Faite main, sur commande</li>
+              <li>Fabriquée sur commande, expédiée sous {MAKING_DELAY}</li>
               {promiseList(promises)
                 .filter((p) => !/main/i.test(p.title!))
                 .slice(0, 2)
@@ -379,6 +384,8 @@ export default function Product() {
       )}
 
       <Promises promises={promises} />
+
+      <Reviews nodes={reviews} title="Avis de nos clientes" />
 
       {tiktok && <TikTok id={tiktok} views={product.tiktokViews?.value} title={product.title} poster={media[0]?.image?.url} url={product.tiktokUrl!.value} />}
 
@@ -494,7 +501,7 @@ function ShippingAndReturns({
             <span key={p!.handle}>
               {i > 0 && ' · '}
               <Link className="inline-link" to={`/policies/${p!.handle}`}>
-                {p!.title}
+                {policyTitle(p!.handle, p!.title)}
               </Link>
             </span>
           ))}
@@ -719,6 +726,15 @@ const PRODUCT_QUERY = `#graphql
     }
     promises: metaobjects(type: "home_promise", first: 8) {
       nodes {
+        fields {
+          key
+          value
+        }
+      }
+    }
+    reviews: metaobjects(type: "home_review", first: 12) {
+      nodes {
+        id
         fields {
           key
           value

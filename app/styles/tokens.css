@@ -225,10 +225,12 @@
 
   /* Hero (Organic Care) et page hero */
   --page-vhero-h: calc(85svh - var(--header-h)); /* hero vidéo des pages */
+  --page-vhero-h-compact: 26svh; /* bandeau des collections : produits visibles dès l'arrivée */
   --journal-lead-w: 44rem; /* blog */
   --post-w: 46rem; /* largeur de lecture d'un article */
   --post-image-w: 72rem;
   --qualities-focus: 50% 22%; /* cadrage de la photo ovale du bloc engagements */
+  --newsletter-w: 40rem;
   --hero-focus: 50% 40%; /* cadrage de la vidéo portrait dans le hero */
   --hero-title-size: clamp(2.25rem, 1.6rem + 2.6vw, 4rem); /* 36 → 64 */
   --hero-title-tracking: 0.06em;

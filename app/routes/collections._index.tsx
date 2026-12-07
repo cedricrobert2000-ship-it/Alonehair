@@ -26,7 +26,7 @@ export default function Collections() {
   const {collections} = useLoaderData<typeof loader>();
   return (
     <div className="plp">
-      <PageVideoHero />
+      <PageVideoHero compact cta={null} />
       <header className="plp__head container container--wide" data-reveal>
         <p className="eyebrow">Boutique</p>
         <h1 className="display plp__title">Nos collections</h1>
@@ -39,7 +39,7 @@ export default function Collections() {
               <li key={c.id}>
                 <Link className="catcard" to={`/collections/${c.handle}`} prefetch="intent">
                   {image ? (
-                    <Image data={image} alt="" aspectRatio="4/5" sizes="(min-width: 1024px) 33vw, 50vw" loading={i < 3 ? 'eager' : 'lazy'} />
+                    <Image data={{...image, altText: ''}} alt="" aspectRatio="4/5" sizes="(min-width: 1024px) 33vw, 50vw" loading={i < 3 ? 'eager' : 'lazy'} />
                   ) : (
                     <span className="catcard__empty" />
                   )}

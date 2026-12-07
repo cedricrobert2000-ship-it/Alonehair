@@ -76,12 +76,12 @@ export const SITE_VIDEOS: {
   heroHome: {
     // Vidéo iPhone du 28/11/2026 (12,8 s en boucle), convertie du HDR en SDR
     // (BT.709) pour éviter l'effet HDR sur iPhone. Vidéo portrait qui remplit
-    // l'écran (comme le site actuel) : ordinateur 1080×1920, mobile 720×1280.
+    // l'écran (comme le site actuel) : ordinateur 900×1600 (2,7 Mo), mobile 540×960 (1,5 Mo).
     video: {poster: `${VDIR}/hero-poster.webp`, sources: [{url: `${VDIR}/hero.mp4`, height: 1080}]},
     videoMobile: {poster: `${VDIR}/hero-poster-mobile.webp`, sources: [{url: `${VDIR}/hero-mobile.mp4`, height: 720}]},
   },
   heroPages: {
-    // « Anne » : tournage Alone Hair (vidéo des pages du site actuel), 39 s en boucle
+    // « Anne » : tournage Alone Hair (vidéo des pages du site actuel), 20 s en boucle
     video: {poster: '/videos/pages/marque-poster.webp', sources: [{url: '/videos/pages/marque.mp4', height: 810}]},
     videoMobile: {poster: '/videos/pages/marque-poster-mobile.webp', sources: [{url: '/videos/pages/marque-mobile.mp4', height: 720}]},
   },

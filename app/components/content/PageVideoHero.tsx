@@ -10,13 +10,16 @@ import {SITE_VIDEOS} from '~/lib/site-images';
  */
 export function PageVideoHero({
   cta = {label: 'Découvrir nos produits', to: '/collections/all'},
+  compact = false,
 }: {
   cta?: {label: string; to: string} | null;
+  /** bandeau bas (~40 % de l'écran) : les produits restent visibles dès l'arrivée */
+  compact?: boolean;
 }) {
   const media = SITE_VIDEOS.heroPages;
   if (!media) return null;
   return (
-    <section className="page-vhero" aria-label="Alone Hair">
+    <section className={`page-vhero${compact ? ' page-vhero--compact' : ''}`} aria-label="Alone Hair">
       <div className="page-vhero__media">
         <BrandVideo video={media.video} videoMobile={media.videoMobile} className="hero__video" controlClassName="page-vhero__toggle" controls={false} />
       </div>

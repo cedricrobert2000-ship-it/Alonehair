@@ -17,6 +17,7 @@ import {BrandVideo} from '~/components/ui/BrandVideo';
 import {SITE_IMAGES, SITE_VIDEOS} from '~/lib/site-images';
 import {SiteImg} from '~/components/ui/SiteImg';
 import {Qualities} from '~/components/home/Qualities';
+import {Reviews} from '~/components/home/Reviews';
 import {Ticker} from '~/components/home/Ticker';
 import {Spotlight} from '~/components/home/Spotlight';
 import {Mosaic} from '~/components/home/Mosaic';
@@ -137,13 +138,14 @@ export default function Homepage() {
           products={mosaic.products.nodes as ProductCardData[]}
         />
       )}
+      {/* vidéos portées (TikTok) au-dessus des engagements */}
+      <TikTokWall data={data} />
       <Qualities
         qualities={promises}
         image={PHOTOS.curls}
         text={data.story ? fieldOf(data.story.fields, 'text')?.value : null}
       />
-      <TikTokWall data={data} />
-      <Reviews data={data} />
+      <Reviews nodes={data.reviews?.nodes} />
     </div>
   );
 }
@@ -172,7 +174,7 @@ function Hero({data}: {data: Data}) {
         ) : hero.video ? (
           <BrandVideo video={hero.video} videoMobile={hero.videoMobile} className="hero__video" controlClassName="hero__toggle" controls={false} />
         ) : poster ? (
-          <Image data={poster} alt="" sizes="100vw" loading="eager" fetchPriority="high" className="hero__video" />
+          <Image data={{...poster, altText: ''}} alt="" sizes="100vw" loading="eager" fetchPriority="high" className="hero__video" />
         ) : null}
       </div>
       {/* Comme le site actuel : bloc en bas à gauche, nom fin et espacé, phrase, bouton blanc */}
@@ -288,7 +290,7 @@ function Categories({data}: {data: Data}) {
             <li key={c!.handle}>
               <Link className="catcard" to={`/collections/${c!.handle}`} prefetch="intent">
                 {image && (
-                  <Image data={image} alt="" aspectRatio="4/5" sizes="(min-width: 1024px) 25vw, 50vw" loading="lazy" />
+                  <Image data={{...image, altText: ''}} alt="" aspectRatio="4/5" sizes="(min-width: 1024px) 25vw, 50vw" loading="lazy" />
                 )}
                 <span className="catcard__label">
                   <span className="catcard__title">{c!.title}</span>
@@ -319,7 +321,7 @@ function TikTokWall({data}: {data: Data}) {
       <ul className="tiktok-grid" data-reveal-group>
         {items.map((p) => (
           <li key={p.handle} className="tiktok-card">
-            <Image data={p.featuredImage!} alt="" aspectRatio="9/16" sizes="(min-width: 1024px) 25vw, 50vw" loading="lazy" />
+            <Image data={{...p.featuredImage!, altText: ''}} alt="" aspectRatio="9/16" sizes="(min-width: 1024px) 25vw, 50vw" loading="lazy" />
             <div className="tiktok-card__box">
               <Link className="tiktok-card__title" to={`/products/${p.handle}`} prefetch="intent">
                 {p.title}
@@ -336,42 +338,6 @@ function TikTokWall({data}: {data: Data}) {
   );
 }
 
-/* ------------------------------------------------------------------- Avis */
-function Reviews({data}: {data: Data}) {
-  const reviews = (data.reviews?.nodes ?? [])
-    .map((n) => ({
-      id: n.id,
-      author: fieldOf(n.fields, 'author')?.value,
-      city: fieldOf(n.fields, 'city')?.value,
-      text: fieldOf(n.fields, 'text')?.value,
-      rating: Number(fieldOf(n.fields, 'rating')?.value ?? 0),
-    }))
-    .filter((r) => r.text && r.author);
-  // Aucun avis saisi par les propriétaires : la section n'existe pas.
-  if (!reviews.length) return null;
-  return (
-    <Section>
-      <SectionHead eyebrow="Avis" title="Elles en parlent" />
-      <ul className="reviews" data-reveal-group>
-        {reviews.map((r) => (
-          <li key={r.id} className="review">
-            {r.rating > 0 && (
-              <p className="review__stars" aria-label={`${r.rating} sur 5`}>
-                {'★'.repeat(Math.min(5, r.rating))}
-                <span aria-hidden="true">{'☆'.repeat(Math.max(0, 5 - r.rating))}</span>
-              </p>
-            )}
-            <blockquote>« {stripHtml(r.text!)} »</blockquote>
-            <p className="text-soft text-sm">
-              {r.author}
-              {r.city ? `, ${r.city}` : ''}
-            </p>
-          </li>
-        ))}
-      </ul>
-    </Section>
-  );
-}
 
 /* ---------------------------------------------------------------- Requête */
 const HOME_QUERY = `#graphql
