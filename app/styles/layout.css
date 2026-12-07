@@ -88,6 +88,13 @@ main:focus {
   align-items: center;
 }
 
+/* liens et bouton « Nos collections » : même boîte, texte sur la même ligne */
+.site-nav .navlink {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
 .site-nav__toggle {
   display: inline-flex;
   align-items: center;
