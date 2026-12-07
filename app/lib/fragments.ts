@@ -182,6 +182,16 @@ const MENU_FRAGMENT = `#graphql
   }
   fragment ChildMenuItem on MenuItem {
     ...MenuItem
+    resource {
+      ... on Collection {
+        image {
+          url
+          altText
+          width
+          height
+        }
+      }
+    }
   }
   fragment ParentMenuItem on MenuItem {
     ...MenuItem
@@ -229,14 +239,41 @@ export const HEADER_QUERY = `#graphql
 ` as const;
 
 export const FOOTER_QUERY = `#graphql
-  query Footer(
-    $country: CountryCode
-    $footerMenuHandle: String!
-    $language: LanguageCode
-  ) @inContext(language: $language, country: $country) {
-    menu(handle: $footerMenuHandle) {
-      ...Menu
+  fragment FooterPolicy on ShopPolicy {
+    id
+    title
+    handle
+  }
+  query Footer($country: CountryCode, $language: LanguageCode)
+  @inContext(language: $language, country: $country) {
+    shop {
+      privacyPolicy {
+        ...FooterPolicy
+      }
+      refundPolicy {
+        ...FooterPolicy
+      }
+      shippingPolicy {
+        ...FooterPolicy
+      }
+      termsOfService {
+        ...FooterPolicy
+      }
+    }
+    # photos de la bande « Suivez-nous » (au-dessus du pied de page)
+    strip: collection(handle: "perruques") {
+      products(first: 10) {
+        nodes {
+          handle
+          title
+          featuredImage {
+            url
+            altText
+            width
+            height
+          }
+        }
+      }
     }
   }
-  ${MENU_FRAGMENT}
 ` as const;

@@ -11,10 +11,13 @@ import {
   useRouteLoaderData,
 } from 'react-router';
 import type {Route} from './+types/root';
-import favicon from '~/assets/favicon.svg';
 import {FOOTER_QUERY, HEADER_QUERY} from '~/lib/fragments';
-import resetStyles from '~/styles/reset.css?url';
-import appStyles from '~/styles/app.css?url';
+import tokenStyles from '~/styles/tokens.css?url';
+import uiStyles from '~/styles/ui.css?url';
+import layoutStyles from '~/styles/layout.css?url';
+import pageStyles from '~/styles/pages.css?url';
+import {RevealObserver} from '~/components/ui/Reveal';
+import {SmoothScroll} from '~/components/ui/SmoothScroll';
 import {PageLayout} from './components/PageLayout';
 
 export type RootLoader = typeof loader;
@@ -61,7 +64,13 @@ export function links() {
       rel: 'preconnect',
       href: 'https://shop.app',
     },
-    {rel: 'icon', type: 'image/svg+xml', href: favicon},
+    {rel: 'preconnect', href: 'https://fonts.googleapis.com'},
+    {rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous'},
+    {
+      rel: 'stylesheet',
+      href: 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Noto+Sans:wght@200;300;400;500&display=swap',
+    },
+    {rel: 'icon', type: 'image/png', href: '/brand/favicon.png'},
   ];
 }
 
@@ -85,7 +94,7 @@ export async function loader(args: Route.LoaderArgs) {
     consent: {
       checkoutDomain: env.PUBLIC_CHECKOUT_DOMAIN,
       storefrontAccessToken: env.PUBLIC_STOREFRONT_API_TOKEN,
-      withPrivacyBanner: false,
+      withPrivacyBanner: true, // bandeau de consentement cookies Shopify (RGPD)
       // localize the privacy banner
       country: args.context.storefront.i18n.country,
       language: args.context.storefront.i18n.language,
@@ -123,12 +132,7 @@ function loadDeferredData({context}: Route.LoaderArgs) {
 
   // defer the footer query (below the fold)
   const footer = storefront
-    .query(FOOTER_QUERY, {
-      cache: storefront.CacheLong(),
-      variables: {
-        footerMenuHandle: 'footer', // Adjust to your footer menu handle
-      },
-    })
+    .query(FOOTER_QUERY, {cache: storefront.CacheLong()})
     .catch((error: Error) => {
       // Log query errors, but don't throw them so the page can still render
       console.error(error);
@@ -145,16 +149,44 @@ export function Layout({children}: {children?: React.ReactNode}) {
   const nonce = useNonce();
 
   return (
-    <html lang="en">
+    <html lang="fr" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width,initial-scale=1" />
-        <link rel="stylesheet" href={resetStyles}></link>
-        <link rel="stylesheet" href={appStyles}></link>
+        {/* Active les animations d'apparition uniquement si le JS tourne ;
+            filet de sécurité : tout s'affiche après 3 s si l'hydratation échoue. */}
+        <script
+          nonce={nonce}
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{
+            __html:
+              "var d=document.documentElement;d.classList.add('js');setTimeout(function(){if(!window.__ahReveal)d.classList.add('reveal-off')},4000);"+
+              // Écran de chargement : 1 fois par visite, jamais pour les robots ni si « animations réduites »
+              "try{var s=sessionStorage,m=matchMedia('(prefers-reduced-motion: reduce)').matches,b=/bot|crawl|spider|lighthouse|pagespeed/i.test(navigator.userAgent);" +
+              "if(!s.getItem('ah-intro')&&!m&&!b){d.classList.add('intro-on');s.setItem('ah-intro','1');" +
+              "setTimeout(function(){d.classList.add('intro-out')},1250);setTimeout(function(){d.classList.remove('intro-on','intro-out')},2100)}}catch(e){}",
+          }}
+        />
+        <link rel="stylesheet" href={tokenStyles}></link>
+        <link rel="stylesheet" href={uiStyles}></link>
+        <link rel="stylesheet" href={layoutStyles}></link>
+        <link rel="stylesheet" href={pageStyles}></link>
         <Meta />
         <Links />
       </head>
       <body>
+        <div className="intro" aria-hidden="true">
+          <div className="intro__word">
+            {'ALONE HAIR'.split('').map((c, i) => (
+              // eslint-disable-next-line react/no-array-index-key
+              <span key={i} style={{'--i': i} as React.CSSProperties}>
+                {c === ' ' ? '\u00a0' : c}
+              </span>
+            ))}
+          </div>
+          <p className="intro__tag">Designed to be rare</p>
+          <span className="intro__bar" />
+        </div>
         {children}
         <ScrollRestoration nonce={nonce} />
         <Scripts nonce={nonce} />
@@ -179,31 +211,34 @@ export default function App() {
       <PageLayout {...data}>
         <Outlet />
       </PageLayout>
+      <RevealObserver />
+      <SmoothScroll />
     </Analytics.Provider>
   );
 }
 
 export function ErrorBoundary() {
   const error = useRouteError();
-  let errorMessage = 'Unknown error';
-  let errorStatus = 500;
-
-  if (isRouteErrorResponse(error)) {
-    errorMessage = error?.data?.message ?? error.data;
-    errorStatus = error.status;
-  } else if (error instanceof Error) {
-    errorMessage = error.message;
-  }
+  const status = isRouteErrorResponse(error) ? error.status : 500;
+  const notFound = status === 404;
 
   return (
-    <div className="route-error">
-      <h1>Oops</h1>
-      <h2>{errorStatus}</h2>
-      {errorMessage && (
-        <fieldset>
-          <pre>{errorMessage}</pre>
-        </fieldset>
-      )}
+    <div className="error-page container">
+      <p className="eyebrow">Erreur {status}</p>
+      <h1 className="display">{notFound ? 'Page introuvable' : 'Un souci technique'}</h1>
+      <p className="lead text-soft">
+        {notFound
+          ? "Cette page n'existe pas ou a changé d'adresse."
+          : 'Le site a rencontré un problème. Réessayez dans un instant.'}
+      </p>
+      <p>
+        <a className="btn" href="/collections/perruques">
+          Voir les perruques
+        </a>{' '}
+        <a className="link" href="/">
+          Retour à l&apos;accueil
+        </a>
+      </p>
     </div>
   );
 }

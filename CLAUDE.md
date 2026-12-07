@@ -18,10 +18,10 @@ Langue du site et des réponses : **français**.
 3. **Le paiement reste le checkout Shopify** (`cart.checkoutUrl`). Ne jamais recréer une page de paiement, ne jamais toucher aux données bancaires.
 4. **Conserver les URL actuelles** (voir §6). Le site est indexé sur Google et suivi dans la Search Console.
 5. **Pas d'avis clients, de notes ou de chiffres inventés.** Les avis viennent de métaobjets remplis par les propriétaires (§5). Ne rien afficher si c'est vide.
-6. Les promesses commerciales (livraison, retours) viennent des métaobjets, **jamais en dur**. La politique actuelle :
-   - livraison **toujours payante** en France (8,80 €), retrait en boutique gratuit ;
+6. Les promesses commerciales (livraison, retours) viennent des métaobjets, **jamais en dur**. La politique actuelle (mise à jour du 7/12/2026) :
+   - livraison **offerte** en France (et dans l'UE, selon la description de la boutique) ; son coût est inclus dans le prix des perruques : **ne jamais communiquer là-dessus** ;
    - **aucun remboursement** : uniquement des **échanges sous 14 jours, selon le motif du retour**.
-   Ne pas reprendre « Livraison offerte dès 50 € » ni « Satisfaite ou remboursée » de l'ancien thème.
+   Ne pas reprendre « Satisfaite ou remboursée » de l'ancien thème.
 7. Avant de dire qu'une tâche est finie : lancer `npm run typecheck` et `npm run build`, et vérifier la page dans le navigateur (desktop **et** mobile 390 px).
 
 ---
@@ -48,12 +48,15 @@ Direction : **luxe éditorial, minimal, lumineux**. Beaucoup de blanc, grandes p
 S'inspirer de leur structure, de leurs espacements et de leurs interactions, **sans copier** textes, images ni logos. Le système de design validé est visible sur la route `/styleguide` : toute nouvelle page doit l'utiliser.
 
 - **Couleurs** : noir `#0C0C0C` (texte), blanc `#FFFFFF` (fond), gris de texte secondaire = noir à 65 % d'opacité. Les accents viennent des photos, pas de l'interface.
-- **Typographie** : Montserrat (400 / 500) pour tout ; titres en 400, `letter-spacing: -0.01em`.
-  - Sur-titres (eyebrows) : MAJUSCULES, 11–12 px, 500, `letter-spacing: 0.18–0.24em`.
-  - Boutons et liens : MAJUSCULES, 12 px, 500, `letter-spacing: 0.18em`, soulignement fin animé.
+- **Typographie** (décision du 28/11/2026) : **Noto Sans** (Google Fonts) partout, en graisses fines comme le titre du hero ; Verdana en secours. Valeurs dans `app/styles/tokens.css`.
+  - Titres : ExtraLight 200 (`--weight-display`) ; texte courant : Light 300 (`--weight-regular`) ; boutons, sur-titres, libellés : 400 (`--weight-medium`).
+  - « ALONE HAIR » du hero : Noto Sans ExtraLight, espacé (`--font-brand`).
+  - Sur-titres (eyebrows) : MAJUSCULES, 11–12 px, 400, `letter-spacing: 0.18–0.24em`.
+  - Boutons et liens : MAJUSCULES, 12 px, 400, `letter-spacing: 0.18em`, soulignement fin animé.
 - **Largeur max du contenu** : 1220 px ; gouttière 16 px sur mobile, 80 px sur desktop.
 - **Photos** : ratio portrait 3:4 pour les cartes produit, avec une deuxième photo au survol (desktop).
-- **Vidéo hero** : pleine largeur, voile noir à 30 %, texte en bas à gauche (« ALONE HAIR / Designed to be rare »).
+- **Vidéo hero** (comme le site actuel) : vidéo qui remplit tout l'écran (hauteur du viewport, `object-fit: cover`, cadrage `--hero-focus`), sous l'en-tête transparent ; en bas à gauche « ALONE HAIR » en Noto Sans ExtraLight espacé, la phrase, puis un bouton blanc. Vidéos d'iPhone : toujours converties du HDR en SDR (`public/images/LISEZMOI.md`).
+- **Hero vidéo des pages** (comme le site actuel) : sur les collections et Contact, vidéo de marque « Anne » sous l'en-tête blanc, même bloc texte que l'accueil (`PageVideoHero`, `SITE_VIDEOS.heroPages`) ; le h1 de la page reste en dessous.
 - **Ton** : vouvoiement, phrases courtes, chaleureux et premium. Pas d'emoji.
 - **Animations** : discrètes (fondu ou léger glissement au scroll, 300–500 ms). Respecter `prefers-reduced-motion`.
 
@@ -127,7 +130,7 @@ Ajouter pour chaque page : `<title>` et meta description venant du champ SEO Sho
 1. **Fiche produit** : galerie photos et vidéos (swipe sur mobile), sélecteur de variantes, prix, bouton d'ajout au panier fixé en bas sur mobile, onglets Description / Entretien / Livraison et retours, section TikTok, guide des tailles de bonnet, mention « Faite main, sur commande ».
 2. **Collection** : grille 2 colonnes sur mobile et 4 sur desktop, « à partir de » le prix minimum, filtres (type de cheveux, lace, longueur) si disponibles.
 3. **Accueil** : hero vidéo → catégories → best-sellers (8 premières perruques de `perruques`) → notre histoire → avis → promesses.
-4. **Panier** : tiroir latéral + page `/cart` (pas de barre de livraison gratuite : la livraison est toujours payante).
+4. **Panier** : tiroir latéral + page `/cart` (pas de barre « livraison gratuite dès… » : la livraison est offerte sans seuil).
 5. **Pages de contenu** et politiques.
 6. **Recherche**, 404, en-tête et pied de page.
 
@@ -138,6 +141,7 @@ Ajouter pour chaque page : `<title>` et meta description venant du champ SEO Sho
 - Partir du template officiel Hydrogen (`npm create @shopify/hydrogen@latest`), TypeScript.
 - Styles : CSS natif ou Tailwind, avec des variables CSS pour les couleurs et les tailles. Pas de grosse librairie d'UI.
 - Images via le composant `Image` de Hydrogen (CDN Shopify, `srcset`, lazy loading). Vidéos en `muted playsinline loop`.
+- Exception : quelques images d'ambiance de l'accueil (ex. le hero) sont dans le dépôt, `public/images/`, déclarées dans `app/lib/site-images.ts` (mode d'emploi : `public/images/LISEZMOI.md`). Mettre une entrée à `null` pour revenir au contenu Shopify.
 - Performance : viser un LCP < 2,5 s sur mobile 4G, et aucune police chargée hors Google Fonts / auto-hébergée.
 - Accessibilité : contrastes AA, focus visible, `alt` venant de Shopify, sélecteurs de variantes utilisables au clavier.
 - Analytics : composant `Analytics` de Hydrogen + bandeau de consentement cookies (RGPD).
@@ -148,4 +152,4 @@ Ajouter pour chaque page : `<title>` et meta description venant du champ SEO Sho
 - `main` → environnement **Production** sur Oxygen (pas relié au domaine tant que les propriétaires n'ont pas validé).
 - Autres branches → aperçus. Pour montrer un aperçu sans compte : page du déploiement → **Partager** → « Toute personne disposant du lien ».
 - Les aperçus utilisent les **vrais produits et le vrai paiement** : ne pas passer de commande de test sans prévenir.
-- Bascule finale : Paramètres → Domaines → relier alonehair.com au storefront Hydrogen. L'ancien thème reste disponible pour revenir en arrière.
+- Bascule finale : suivre `docs/MISE-EN-LIGNE.md` (sous-domaine `checkout.alonehair.com` pour le paiement, puis alonehair.com → storefront Hydrogen). L'ancien thème reste disponible pour revenir en arrière.

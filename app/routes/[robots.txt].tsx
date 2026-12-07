@@ -1,8 +1,11 @@
+import {SITE_ORIGIN, isPublicHost} from '~/lib/seo';
 import type {Route} from './+types/[robots.txt]';
 
 export function loader({request}: Route.LoaderArgs) {
-  const url = new URL(request.url);
-  const body = robotsTxtData({url: url.origin});
+  // Aperçus Oxygen (*.myshopify.dev) : rien n'est indexé, seul alonehair.com compte
+  const body = isPublicHost(request)
+    ? robotsTxtData({url: SITE_ORIGIN})
+    : 'User-agent: *\nDisallow: /';
 
   return new Response(body, {
     status: 200,
@@ -28,6 +31,17 @@ Disallow: /account
 Disallow: /search
 Allow: /search/
 Disallow: /search/?*
+
+# Moteurs de réponse IA (GEO) : autorisés sur les pages publiques
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+${generalDisallowRules({sitemapUrl})}
 
 User-agent: Nutch
 Disallow: /
