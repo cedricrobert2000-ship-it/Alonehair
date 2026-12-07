@@ -259,10 +259,58 @@ main:focus {
 /* Plein écran : vignettes des collections, grands liens numérotés qui
    montent l'un après l'autre, pied avec compte / recherche / réseaux. */
 .mm {
+  min-height: 100%;
+  overflow: hidden; /* le panneau des collections attend hors champ, à droite */
+}
+
+/* deux panneaux côte à côte : pages | collections ; on glisse de l'un à l'autre */
+.mm__track {
+  display: grid;
+  grid-template-columns: 100% 100%;
+  min-height: 100%;
+  transition: transform var(--dur-base) var(--ease-in-out);
+}
+
+.mm.is-sub .mm__track {
+  transform: translateX(-100%);
+}
+
+.mm__panel {
   display: flex;
   flex-direction: column;
   gap: var(--mm-gap);
-  min-height: 100%;
+  min-width: 0;
+}
+
+/* lien et bouton « Nos collections » : même apparence */
+button.mm__link {
+  width: 100%;
+  padding-inline: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mm__chev {
+  margin-left: auto;
+  font-size: var(--text-h4);
+  line-height: 1;
+}
+
+.mm__back {
+  align-self: flex-start;
+}
+
+.mm__subtitle {
+  margin: 0;
+  color: var(--color-ink-soft);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
 }
 
 .mm ul {
@@ -286,37 +334,6 @@ main:focus {
     opacity: 1;
     transform: none;
   }
-}
-
-.mm__group {
-  display: grid;
-  gap: var(--space-2);
-}
-
-.mm__eyebrow {
-  color: var(--color-ink-soft);
-}
-
-/* collections : deux colonnes de liens simples */
-.mm .mm__cols {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 var(--space-4);
-}
-
-.mm__sub {
-  display: flex;
-  align-items: center;
-  min-height: var(--mm-row-h);
-  color: inherit;
-  font-size: var(--text-base);
-  line-height: var(--leading-snug);
-  text-decoration: none;
-}
-
-.mm__sub.active {
-  text-decoration: underline;
-  text-underline-offset: var(--underline-offset);
 }
 
 .mm__links {
@@ -381,6 +398,10 @@ main:focus {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .mm__track {
+    transition: none;
+  }
+
   .mm__in,
   .drawer.is-open .mm__in {
     opacity: 1;
