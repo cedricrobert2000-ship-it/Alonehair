@@ -66,7 +66,11 @@ export function links() {
       href: 'https://shop.app',
     },
     {rel: 'preconnect', href: 'https://fonts.googleapis.com'},
-    {rel: 'preconnect', href: 'https://fonts.gstatic.com', crossOrigin: 'anonymous'},
+    {
+      rel: 'preconnect',
+      href: 'https://fonts.gstatic.com',
+      crossOrigin: 'anonymous',
+    },
     {
       rel: 'stylesheet',
       href: 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Noto+Sans:wght@200;300;400;500&display=swap',
@@ -90,8 +94,12 @@ export async function loader(args: Route.LoaderArgs) {
     publicStoreDomain: env.PUBLIC_STORE_DOMAIN,
     // pixels publicitaires (variables Oxygen) ; vides = désactivés
     pixels: {
-      meta: (env as unknown as Record<string, string | undefined>).PUBLIC_META_PIXEL_ID || undefined,
-      tiktok: (env as unknown as Record<string, string | undefined>).PUBLIC_TIKTOK_PIXEL_ID || undefined,
+      meta:
+        (env as unknown as Record<string, string | undefined>)
+          .PUBLIC_META_PIXEL_ID || undefined,
+      tiktok:
+        (env as unknown as Record<string, string | undefined>)
+          .PUBLIC_TIKTOK_PIXEL_ID || undefined,
     },
     shop: getShopAnalytics({
       storefront,
@@ -166,11 +174,14 @@ export function Layout({children}: {children?: React.ReactNode}) {
           suppressHydrationWarning
           dangerouslySetInnerHTML={{
             __html:
-              "var d=document.documentElement;d.classList.add('js');setTimeout(function(){if(!window.__ahReveal)d.classList.add('reveal-off')},4000);"+
-              // Écran de chargement : 1 fois par visite, jamais pour les robots ni si « animations réduites »
-              "try{var s=sessionStorage,m=matchMedia('(prefers-reduced-motion: reduce)').matches,b=/bot|crawl|spider|lighthouse|pagespeed/i.test(navigator.userAgent);" +
-              "if(!s.getItem('ah-intro')&&!m&&!b){d.classList.add('intro-on');s.setItem('ah-intro','1');" +
-              "setTimeout(function(){d.classList.add('intro-out')},1250);setTimeout(function(){d.classList.remove('intro-on','intro-out')},2100)}}catch(e){}",
+              "var d=document.documentElement;d.classList.add('js');setTimeout(function(){if(!window.__ahReveal)d.classList.add('reveal-off')},4000);" +
+              // Écran de chargement : désactivé pour un site plus simple et plus rapide.
+              // Pour le réactiver : passer SHOW_INTRO à true en haut de ce fichier.
+              (SHOW_INTRO
+                ? "try{var s=sessionStorage,m=matchMedia('(prefers-reduced-motion: reduce)').matches,b=/bot|crawl|spider|lighthouse|pagespeed/i.test(navigator.userAgent);" +
+                  "if(!s.getItem('ah-intro')&&!m&&!b){d.classList.add('intro-on');s.setItem('ah-intro','1');" +
+                  "setTimeout(function(){d.classList.add('intro-out')},1250);setTimeout(function(){d.classList.remove('intro-on','intro-out')},2100)}}catch(e){}"
+                : ''),
           }}
         />
         <link rel="stylesheet" href={tokenStyles}></link>
@@ -181,18 +192,20 @@ export function Layout({children}: {children?: React.ReactNode}) {
         <Links />
       </head>
       <body>
-        <div className="intro" aria-hidden="true">
-          <div className="intro__word">
-            {'ALONE HAIR'.split('').map((c, i) => (
-              // eslint-disable-next-line react/no-array-index-key
-              <span key={i} style={{'--i': i} as React.CSSProperties}>
-                {c === ' ' ? '\u00a0' : c}
-              </span>
-            ))}
+        {SHOW_INTRO && (
+          <div className="intro" aria-hidden="true">
+            <div className="intro__word">
+              {'ALONE HAIR'.split('').map((c, i) => (
+                // eslint-disable-next-line react/no-array-index-key
+                <span key={i} style={{'--i': i} as React.CSSProperties}>
+                  {c === ' ' ? '\u00a0' : c}
+                </span>
+              ))}
+            </div>
+            <p className="intro__tag">Designed to be rare</p>
+            <span className="intro__bar" />
           </div>
-          <p className="intro__tag">Designed to be rare</p>
-          <span className="intro__bar" />
-        </div>
+        )}
         {children}
         <ScrollRestoration nonce={nonce} />
         <Scripts nonce={nonce} />
@@ -219,17 +232,27 @@ export default function App() {
       </PageLayout>
       <RevealObserver />
       <SmoothScroll />
-      <MarketingPixels metaPixelId={data.pixels.meta} tiktokPixelId={data.pixels.tiktok} />
+      <MarketingPixels
+        metaPixelId={data.pixels.meta}
+        tiktokPixelId={data.pixels.tiktok}
+      />
     </Analytics.Provider>
   );
 }
 
 /** Titre des pages d'erreur (404…) : jamais indexées. */
+/** Écran de chargement « ALONE HAIR » à la première visite (désactivé : site simplifié). */
+const SHOW_INTRO = false;
+
 export const meta: Route.MetaFunction = ({error}) => {
   if (!error) return [];
   const notFound = isRouteErrorResponse(error) && error.status === 404;
   return [
-    {title: notFound ? 'Page introuvable | Alone Hair' : 'Un souci technique | Alone Hair'},
+    {
+      title: notFound
+        ? 'Page introuvable | Alone Hair'
+        : 'Un souci technique | Alone Hair',
+    },
     {name: 'robots', content: 'noindex'},
   ];
 };
@@ -242,7 +265,9 @@ export function ErrorBoundary() {
   return (
     <div className="error-page container">
       <p className="eyebrow">Erreur {status}</p>
-      <h1 className="display">{notFound ? 'Page introuvable' : 'Un souci technique'}</h1>
+      <h1 className="display">
+        {notFound ? 'Page introuvable' : 'Un souci technique'}
+      </h1>
       <p className="lead text-soft">
         {notFound
           ? "Cette page n'existe pas ou a changé d'adresse."
