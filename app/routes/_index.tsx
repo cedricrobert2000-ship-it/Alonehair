@@ -1,6 +1,5 @@
-import {CONTACT, PHOTOS} from '~/content/pages';
-import {Link, useLoaderData, useRouteLoaderData} from 'react-router';
-import type {RootLoader} from '~/root';
+import {CONTACT} from '~/content/pages';
+import {Link, useLoaderData} from 'react-router';
 import type {Route} from './+types/_index';
 import {Image} from '@shopify/hydrogen';
 import {
@@ -16,13 +15,7 @@ import {HERO_FIELDS_FRAGMENT, parseHero} from '~/lib/hero';
 import {BrandVideo} from '~/components/ui/BrandVideo';
 import {SITE_IMAGES, SITE_VIDEOS} from '~/lib/site-images';
 import {SiteImg} from '~/components/ui/SiteImg';
-import {Qualities} from '~/components/home/Qualities';
 import {Reviews} from '~/components/home/Reviews';
-import {Ticker} from '~/components/home/Ticker';
-import {Spotlight} from '~/components/home/Spotlight';
-import {Mosaic} from '~/components/home/Mosaic';
-import {ProductCarousel} from '~/components/ui/ProductCarousel';
-import {Manifesto} from '~/components/content/ContentBlocks';
 import {Button} from '~/components/ui/Button';
 import {toPath} from '~/lib/url';
 
@@ -104,48 +97,17 @@ export default function Homepage() {
     const title = fieldOf(n.fields, 'title')?.value;
     return title ? [{handle: n.handle, title, text: fieldOf(n.fields, 'text')?.value}] : [];
   });
-  // Bandeau : faits produits (cheveux naturels, single donor, Raw Hair) + engagements Shopify
-  const ticker = Array.from(
-    new Set(['Cheveux 100 % naturels', 'Single donor', 'Raw Hair', ...promises.map((p) => p.title)]),
-  );
-  const spotlight = data.spotlight?.products.nodes[0];
-  const carousel = data.bestSellers.filter((p) => p.handle !== spotlight?.handle);
-  const mosaic = data.mosaic;
-
   return (
     <div className="home">
+      {/* Accueil volontairement simple (CLAUDE.md §7) : on comprend en un coup d'œil
+          ce qui est vendu, on choisit une collection ou une perruque. */}
       <Hero data={data} />
-      <Ticker items={ticker} />
       <Categories data={data} />
-      <BestSellers products={carousel} />
-      <Spotlight product={spotlight} />
-      <Manifesto
-        eyebrow="Alone Hair"
-        text="Des perruques en cheveux 100 % naturels, issus d’un seul donneur, faites main et sur commande. Tout est pensé pour durer, sublimer et s’adapter à chaque femme."
-      >
-        <div className="manifesto__ctas">
-          <Button to="/pages/a-propos" variant="light">
-            Notre histoire
-          </Button>
-        </div>
-      </Manifesto>
+      <BestSellers products={data.bestSellers.slice(0, 8)} />
       <Story data={data} />
-      {mosaic && (
-        <Mosaic
-          handle={mosaic.handle}
-          title={mosaic.title}
-          description={mosaic.description}
-          products={mosaic.products.nodes as ProductCardData[]}
-        />
-      )}
-      {/* vidéos portées (TikTok) au-dessus des engagements */}
-      <TikTokWall data={data} />
-      <Qualities
-        qualities={promises}
-        image={PHOTOS.curls}
-        text={data.story ? fieldOf(data.story.fields, 'text')?.value : null}
-      />
       <Reviews nodes={data.reviews?.nodes} />
+      <TikTokWall data={data} />
+      <HomePromises promises={promises} />
     </div>
   );
 }
@@ -195,6 +157,24 @@ function Hero({data}: {data: Data}) {
   );
 }
 
+/* ------------------------------------------------------------- Engagements */
+/** Rangée simple des engagements (métaobjets home_promise) : titre + précision. */
+function HomePromises({promises}: {promises: Array<{handle: string; title: string; text?: string | null}>}) {
+  if (!promises.length) return null;
+  return (
+    <section className="promises section--sm" aria-label="Nos engagements">
+      <ul className="container promises__list" data-reveal-group>
+        {promises.slice(0, 4).map((p) => (
+          <li key={p.handle}>
+            <p className="h4">{p.title}</p>
+            {p.text && <p className="text-soft">{p.text}</p>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 /* ---------------------------------------------------------- Best-sellers */
 function BestSellers({products}: {products: ProductCardData[]}) {
   if (!products.length) return null;
@@ -205,7 +185,13 @@ function BestSellers({products}: {products: ProductCardData[]}) {
         title="Les préférées de nos clientes"
         action={<TextLink to="/collections/perruques">Toutes les perruques</TextLink>}
       />
-      <ProductCarousel products={products} label="Best-sellers" />
+      <ul className="product-grid" data-reveal-group>
+        {products.map((p, i) => (
+          <li key={p.id}>
+            <ProductCard product={p} loading={i < 4 ? 'eager' : 'lazy'} />
+          </li>
+        ))}
+      </ul>
     </Section>
   );
 }
@@ -217,7 +203,6 @@ function storyImage(data: Data) {
 
 /* ----------------------------------------------------------------- Story */
 function Story({data}: {data: Data}) {
-  const root = useRouteLoaderData<RootLoader>('root');
   const fields = data.story?.fields;
   const title = fieldOf(fields, 'title')?.value;
   if (!data.story || !title) return null;
@@ -226,14 +211,6 @@ function Story({data}: {data: Data}) {
   const quote = fieldOf(fields, 'quote')?.value;
   const text = fieldOf(fields, 'text')?.value;
   const eyebrow = fieldOf(fields, 'eyebrow')?.value;
-  // Liens : les collections du menu « Nos collections » (Shopify), puis À propos
-  const links = [
-    ...(root?.header.menu?.items.find((i) => i.items?.length)?.items ?? []).map((c) => ({
-      title: c.title,
-      to: toPath(c.url, data.domains),
-    })),
-    {title: 'Notre histoire', to: '/pages/a-propos'},
-  ];
 
   return (
     <section className="story-split" aria-labelledby="story-title">
@@ -246,18 +223,7 @@ function Story({data}: {data: Data}) {
           {quote && <p className="story-split__quote">{quote}</p>}
           {text && <p className="story-split__body">{text}</p>}
         </div>
-        <ul className="story-split__links" data-reveal-group>
-          {links.map((l) => (
-            <li key={l.to}>
-              <Link to={l.to} prefetch="intent" className="story-split__link">
-                {l.title}
-                <span className="story-split__arrow" aria-hidden="true">
-                  →
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <TextLink to="/pages/a-propos">Notre histoire</TextLink>
       </div>
       <div className="story-split__media" data-reveal>
         {image && (
@@ -279,8 +245,7 @@ function Categories({data}: {data: Data}) {
   return (
     <Section wide>
       <SectionHead
-        eyebrow="Nos collections"
-        title="Choisir sa pièce"
+        title="Nos collections"
         action={<TextLink to="/collections">Toutes les collections</TextLink>}
       />
       <ul className="cat-grid" data-reveal-group>
@@ -416,49 +381,6 @@ const HOME_QUERY = `#graphql
     }
     bestSellers: collection(handle: "perruques") {
       products(first: 9) {
-        nodes {
-          ...ProductCard
-        }
-      }
-    }
-    spotlight: collection(handle: "perruques") {
-      products(first: 1) {
-        nodes {
-          handle
-          title
-          descriptionHtml
-          images(first: 3) {
-            nodes {
-              url
-              altText
-              width
-              height
-            }
-          }
-          priceRange {
-            minVariantPrice {
-              amount
-              currencyCode
-            }
-            maxVariantPrice {
-              amount
-              currencyCode
-            }
-          }
-          options(first: 5) {
-            name
-            optionValues {
-              name
-            }
-          }
-        }
-      }
-    }
-    mosaic: collection(handle: "perruque-indetectable-13x6") {
-      handle
-      title
-      description
-      products(first: 3) {
         nodes {
           ...ProductCard
         }
