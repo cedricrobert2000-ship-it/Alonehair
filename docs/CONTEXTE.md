@@ -13,12 +13,13 @@ Résumé de tout ce qui a été fait et décidé sur la boutique Shopify, pour r
 
 ## 2. La boutique aujourd'hui
 
-- Domaine **alonehair.com**, boutique `sv4tev-bg.myshopify.com`, forfait **Basic**, **marché France uniquement** (EUR).
+- Domaine **alonehair.com**, boutique `sv4tev-bg.myshopify.com`, forfait **Basic**. Marchés (01/12/2026) : **France** + **International** (tous les autres pays sauf pays sous sanctions), **prix en EUR partout**, pas de conversion de devise.
+- Prix : depuis le 01/12/2026, **tous les prix finissent par 9** (890 → 899, 550 → 559…).
 - Thème en ligne : **« Dawn x Webaltix – nov. 2026 »** (Dawn 15 personnalisé). L'ancien « Dawn x Webaltix » est gardé en brouillon.
 - Paiement : **Shopify Payments** uniquement (les virements « Stripe » sur le compte bancaire viennent de Shopify Payments). PayPal n'est pas utilisé pour les commandes.
-- Livraison France : **8,80 € toujours** (la livraison gratuite a été désactivée). UE 22 €, international 29 €. Retrait en boutique gratuit (message d'erreur « disponibilité du retrait » à corriger dans les réglages du lieu).
+- Livraison (01/12/2026) : **offerte en France et dans l'UE** ; hors UE (zones « International » et « Reste du monde ») **29 €** « Expédition internationale suivie », droits de douane à la charge de la cliente. Annoncée dans le bloc Promesses de l'accueil (thème + métaobjet `home_promise` livraison). Retrait en boutique gratuit (message d'erreur « disponibilité du retrait » à corriger dans les réglages du lieu).
 - Politique : **aucun remboursement, échanges sous 14 jours selon le motif du retour**. Le texte de la politique de remboursement Shopify est encore à mettre à jour par les propriétaires (Paramètres → Politiques ; l'API n'a pas le droit de l'écrire).
-- Facturation : en réflexion (Make + Tiime à la main aujourd'hui ; pistes : application Shopify de factures françaises ou Make + Google Docs gratuit).
+- Facturation : **automatique** depuis le 27/11/2026. Scénario Make « Factures Shopify → Tiime » (toutes les 15 min) : chaque commande payée crée une facture définitive dans Tiime (gratuit), cliente retrouvée par e-mail (data store Make « Clientes Tiime (email) »). Factures n° 10 à 44 = commandes #1009 à #1044 (rattrapage du 27/11, #1016 remboursée non facturée). Remboursements → avoir à la main dans Tiime. Le nouveau site ne doit rien changer à ce flux (les commandes restent des commandes Shopify).
 
 ## 3. Catalogue
 
@@ -61,3 +62,9 @@ Noémie, Jacqueline, Haley. Options `Taille du bonnet` (S/M/L) × `Longueur` (10
 - Tous les produits et collections actifs sont publiés sur ce canal, avec publication automatique des nouveaux produits.
 - Search & Discovery est installé ; les filtres restent à configurer dans l'application.
 - Prochaine étape : **Prompt 0 de DEMARRAGE.md** (direction artistique + `/styleguide`), à partir des captures des sites de référence dans `references/`.
+
+## Mise à jour du 04/12/2026
+- Marchés : France (livraison offerte), Union européenne (26 pays, « Livraison offerte » 0 €), International hors UE (29 € « Expédition internationale suivie »).
+- Relances actives (Shopify Messaging) : paiement abandonné « Votre perruque vous attend » (tous les clients) et panier abandonné (abonnées marketing). Expéditeur alone.hair@outlook.com vérifié.
+- SEO : titre et méta de l'accueil refaits (Préférences) ; 28 fiches produits mises à jour (prix « En bref » et « Dès X € » au prix actuel en …9, ligne Livraison, bloc Échanges partout) ; textes complets pour les 3 indétectables 13x6 et Lisa ; textes alternatifs sur toutes les photos et vidéos produits ; collections passées au vouvoiement, SEO ajouté pour coloration et soins.
+- À vérifier avec les propriétaires : type de cheveux d'Alison, Vicky et Martine (texte et options ne concordent pas).

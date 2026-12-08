@@ -189,6 +189,18 @@ export default function Product() {
       : null;
   const showLayers = isWig && layers?.availableForSale;
 
+  // Prix tant que la sélection n'est pas complète : « à partir de » parmi les variantes
+  // qui correspondent aux options déjà choisies (ex. 30 pouces choisi → prix mini en 30 pouces)
+  const partialRange = (() => {
+    const wanted = (selectedVariant?.selectedOptions ?? []).filter((o) => chosen.has(o.name));
+    const matching = (product.priceVariants?.nodes ?? []).filter((v) =>
+      wanted.every((w) => v.selectedOptions.some((o) => o.name === w.name && o.value === w.value)),
+    );
+    if (!wanted.length || !matching.length) return product.priceRange;
+    const sorted = [...matching].sort((a, b) => Number(a.price.amount) - Number(b.price.amount));
+    return {minVariantPrice: sorted[0].price, maxVariantPrice: sorted[sorted.length - 1].price};
+  })();
+
   // Le panier affiche la dernière ligne envoyée en premier : l'option Layers
   // part en premier pour que la perruque apparaisse au-dessus.
   const lines = selectedVariant
@@ -269,7 +281,7 @@ export default function Product() {
                   {!available && <Badge dark>Épuisé</Badge>}
                 </>
               ) : (
-                <span>{formatPriceRange(product.priceRange)}</span>
+                <span>{formatPriceRange(partialRange)}</span>
               )}
             </p>
             <p className="pdp__split">
@@ -385,7 +397,7 @@ export default function Product() {
         <div className="pdp-sticky" role="region" aria-label="Ajout rapide au panier">
           <div className="pdp-sticky__info">
             <span className="pdp-sticky__title">{product.title}</span>
-            <span>{complete ? formatMoney(price) : formatPriceRange(product.priceRange)}</span>
+            <span>{complete ? formatMoney(price) : formatPriceRange(partialRange)}</span>
           </div>
           <AddToCart
             lines={lines}
@@ -634,6 +646,18 @@ const PRODUCT_FRAGMENT = `#graphql
     description
     encodedVariantExistence
     encodedVariantAvailability
+    priceVariants: variants(first: 250) {
+      nodes {
+        price {
+          amount
+          currencyCode
+        }
+        selectedOptions {
+          name
+          value
+        }
+      }
+    }
     priceRange {
       minVariantPrice {
         amount
