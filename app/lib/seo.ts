@@ -102,7 +102,7 @@ function truncate(text: string, max: number) {
 /** Titres français des politiques Shopify (la boutique les nomme en anglais). */
 const POLICY_TITLES: Record<string, string> = {
   'privacy-policy': 'Politique de confidentialité',
-  'refund-policy': 'Politique de retour et d’échange',
+  'refund-policy': 'Politique de retour',
   'shipping-policy': 'Politique d’expédition',
   'terms-of-service': 'Conditions générales de vente',
   'contact-information': 'Coordonnées',
