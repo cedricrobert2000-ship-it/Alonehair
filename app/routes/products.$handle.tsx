@@ -386,7 +386,7 @@ export default function Product() {
                 </div>
               )}
             </Accordion>
-            <Accordion title="Livraison et échanges" group="pdp">
+            <Accordion title="Livraison et retours" group="pdp">
               <ShippingAndReturns promises={promises} exchangesHtml={exchanges?.html} policies={policyLinks} />
             </Accordion>
           </div>

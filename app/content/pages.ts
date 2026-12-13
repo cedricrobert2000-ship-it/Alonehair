@@ -126,22 +126,22 @@ export const FAQ = {
     },
     {
       title: 'Retours',
-      accent: '& échanges',
+      accent: '& remboursements',
       items: [
         {
           question: 'Quelle est votre politique de retour ?',
           answer: [
-            'Aucun remboursement n’est possible. Nous proposons uniquement des échanges, sous 14 jours après la réception de votre commande, selon le motif du renvoi.',
-            'Pour faire une demande, contactez-nous en indiquant votre numéro de commande, le motif et, si possible, des photos du produit. Les produits portés, lavés ou manipulés ne peuvent pas être échangés.',
+            'Aucun remboursement n’est possible : chaque perruque est préparée et fabriquée sur commande.',
+            'Si votre produit présente un défaut ou ne correspond pas à votre commande, contactez-nous en indiquant votre numéro de commande et, si possible, des photos du produit : il sera remplacé après vérification.',
           ],
           link: {label: 'Nous contacter', to: '/pages/contact'},
         },
         {
           question: 'Puis-je être remboursée ?',
           answer: [
-            'Non. En raison de la nature capillaire et artisanale de nos produits, aucun remboursement n’est possible. Selon le motif du renvoi, nous pouvons vous proposer un échange sous 14 jours. En cas de défaut ou de produit non conforme, la perruque est remplacée.',
+            'Non. En raison de la nature capillaire et artisanale de nos produits, aucun remboursement n’est possible. En cas de défaut ou de produit non conforme, la perruque est remplacée.',
           ],
-          link: {label: 'Politique de retour et d’échange', to: '/policies/refund-policy'},
+          link: {label: 'Politique de retour', to: '/policies/refund-policy'},
         },
       ] as FaqItem[],
     },
