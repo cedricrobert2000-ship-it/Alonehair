@@ -20,7 +20,7 @@ Langue du site et des réponses : **français**.
 5. **Pas d'avis clients, de notes ou de chiffres inventés.** Les avis viennent de métaobjets remplis par les propriétaires (§5). Ne rien afficher si c'est vide.
 6. Les promesses commerciales (livraison, retours) viennent des métaobjets, **jamais en dur**. La politique actuelle (mise à jour du 7/12/2026) :
    - livraison **offerte** en France (et dans l'UE, selon la description de la boutique) ; son coût est inclus dans le prix des perruques : **ne jamais communiquer là-dessus** ;
-   - **aucun remboursement** : uniquement des **échanges sous 14 jours, selon le motif du retour**.
+   - **aucun remboursement** et **plus d'échange sous 14 jours** (décision du 13/12/2026) : seul un produit défectueux ou non conforme est remplacé. Ne jamais afficher « échange sous 14 jours ».
    Ne pas reprendre « Satisfaite ou remboursée » de l'ancien thème.
 7. Avant de dire qu'une tâche est finie : lancer `npm run typecheck` et `npm run build`, et vérifier la page dans le navigateur (desktop **et** mobile 390 px).
 
